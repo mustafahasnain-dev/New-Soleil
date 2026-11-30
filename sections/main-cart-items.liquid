@@ -1,5 +1,5 @@
 {%- comment -%} Continue shopping link (both links on the cart page): change it on the next line {%- endcomment -%}
-{%- assign continue_link = routes.all_products_collection_url -%}
+{%- assign continue_link = routes.root_url -%}
 
 {{ 'component-cart.css' | asset_url | stylesheet_tag }}
 {{ 'component-cart-items.css' | asset_url | stylesheet_tag }}
