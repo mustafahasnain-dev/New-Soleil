@@ -54,7 +54,7 @@
             "admin_open_megamenu": false,
             "mega_menu_item_name": "Women",
             "layout": "preview",
-            "preview_fallback_image": "shopify://shop_images/WhatsApp_Image_2026-11-16_at_15.13.42_1.jpg",
+            "preview_fallback_image": "shopify://shop_images/edit.png",
             "preview_button_label": "Shop",
             "grid": "2",
             "submenu_size": "default",
