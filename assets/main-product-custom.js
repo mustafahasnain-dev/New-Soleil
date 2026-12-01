@@ -34,9 +34,12 @@ if (!customElements.get('main-product-custom')) {
       this.nextBtn = this.querySelector('[data-mpc-next]');
       this.progress = this.querySelector('[data-mpc-progress]');
       this.currentIndex = 0;
+      this.allSlides = this.slides;
+      this.allThumbs = this.thumbs;
+      this.galleryGroups = this.buildGalleryGroups();
 
       this.thumbs.forEach((thumb) =>
-        thumb.addEventListener('click', () => this.goTo(Number(thumb.dataset.index)))
+        thumb.addEventListener('click', () => this.goTo(this.thumbs.indexOf(thumb)))
       );
       if (this.prevBtn) this.prevBtn.addEventListener('click', () => this.goTo(this.currentIndex - 1));
       if (this.nextBtn) this.nextBtn.addEventListener('click', () => this.goTo(this.currentIndex + 1));
@@ -77,6 +80,7 @@ if (!customElements.get('main-product-custom')) {
 
       // Start on the selected variant's image.
       const variant = this.currentVariant();
+      this.filterGallery(variant);
       if (variant && variant.media) this.goToMedia(variant.media, false);
       else this.setActive(0);
     }
@@ -87,14 +91,58 @@ if (!customElements.get('main-product-custom')) {
       const dir = getComputedStyle(this.track).direction === 'rtl' ? -1 : 1;
       this.track.scrollTo({
         left: dir * clamped * this.track.clientWidth,
-        behavior: smooth ? 'smooth' : 'auto',
+        behavior: smooth ? 'smooth' : 'instant',
       });
       this.setActive(clamped);
     }
 
     goToMedia(mediaId, smooth = true) {
       const slide = this.slides && this.slides.find((s) => s.dataset.mediaId === String(mediaId));
-      if (slide) this.goTo(Number(slide.dataset.index), smooth);
+      if (slide) this.goTo(this.slides.indexOf(slide), smooth);
+    }
+
+    /**
+     * Groups the gallery by variant from the image order: each variant's own image starts a group that runs
+     * until the next variant's image. Returns null (show everything) unless the order is unambiguous:
+     * the first image belongs to a variant and every group has at least two images.
+     */
+    buildGalleryGroups() {
+      const starts = new Set(this.data.variants.filter((v) => v.media).map((v) => String(v.media)));
+      if (starts.size < 2 || !starts.has(this.allSlides[0].dataset.mediaId)) return null;
+      const groups = new Map();
+      let current;
+      this.allSlides.forEach((slide) => {
+        const id = slide.dataset.mediaId;
+        if (starts.has(id)) groups.set(id, (current = []));
+        current.push(slide);
+      });
+      return Array.from(groups.values()).every((group) => group.length > 1) ? groups : null;
+    }
+
+    /** Shows only the given variant's images. Returns true when the visible set changed. */
+    filterGallery(variant) {
+      if (!this.galleryGroups) return false;
+      const group = (variant && variant.media && this.galleryGroups.get(String(variant.media))) || this.allSlides;
+      if (this.shownGroup === group) return false;
+      this.shownGroup = group;
+
+      this.slides = this.allSlides.filter((slide) => group.includes(slide));
+      const indexes = this.slides.map((slide) => slide.dataset.index);
+      const toggle = (el) => {
+        el.hidden = !indexes.includes(el.dataset.index);
+      };
+      this.allSlides.forEach(toggle);
+      this.allThumbs.forEach(toggle);
+      this.querySelectorAll('.mpc-lightbox__item').forEach(toggle);
+      this.thumbs = this.allThumbs.filter((thumb) => !thumb.hidden);
+      this.allThumbs.forEach((thumb) => {
+        if (!thumb.hidden) return;
+        thumb.classList.remove('is-active');
+        thumb.removeAttribute('aria-current');
+      });
+      if (this.progress) this.progress.style.width = `${100 / this.slides.length}%`;
+      this._activeSet = false;
+      return true;
     }
 
     setActive(index) {
@@ -198,7 +246,8 @@ if (!customElements.get('main-product-custom')) {
       const stickyVariant = this.querySelector('[data-mpc-sticky-variant]');
       if (stickyVariant) stickyVariant.textContent = ` – ${variant.title}`;
 
-      if (variant.media) this.goToMedia(variant.media);
+      const regrouped = this.track ? this.filterGallery(variant) : false;
+      if (variant.media) this.goToMedia(variant.media, !regrouped);
 
       const url = new URL(window.location.href);
       url.searchParams.set('variant', variant.id);
