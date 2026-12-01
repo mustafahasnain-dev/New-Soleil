@@ -1,17 +1,37 @@
 {%- comment -%}
-  Specifications table for the product page. Rows come from the product metafield specs.rows
-  (a list of "Specification row" metaobjects, each with a heading and a value), in the order added.
-  Renders nothing when the product has no rows.
+  Specifications table for the product page. Rows come from the product's own metafield specs.lines:
+  a list of text lines written as "Heading: Value". Everything after the first colon is the value; a line
+  without a colon spans the full width. Products with no lines fall back to the older shared rows
+  (specs.rows, "Specification row" metaobjects). Renders nothing when the product has neither.
   Accepts: product
 {%- endcomment -%}
-{%- assign spec_rows = product.metafields.specs.rows.value -%}
+{%- assign spec_lines = product.metafields.specs.lines.value -%}
 {%- capture spec_html -%}
-  {%- for row in spec_rows -%}
-    {%- if row.label != blank -%}
-      <tr><th scope="row">{{ row.label | escape }}</th><td>{{ row.value | escape }}</td></tr>
+  {%- for line in spec_lines -%}
+    {%- assign clean = line | strip -%}
+    {%- if clean contains ':' -%}
+      {%- assign label = clean | split: ':' | first -%}
+      {%- assign prefix = label | append: ':' -%}
+      {%- assign value = clean | remove_first: prefix | strip -%}
+      {%- assign label = label | strip -%}
+      {%- if label != blank and value != blank -%}
+        <tr><th scope="row">{{ label | escape }}</th><td>{{ value | escape }}</td></tr>
+      {%- endif -%}
+    {%- elsif clean != blank -%}
+      <tr><td colspan="2">{{ clean | escape }}</td></tr>
     {%- endif -%}
   {%- endfor -%}
 {%- endcapture -%}
+{%- if spec_html == blank -%}
+  {%- assign spec_rows = product.metafields.specs.rows.value -%}
+  {%- capture spec_html -%}
+    {%- for row in spec_rows -%}
+      {%- if row.label != blank -%}
+        <tr><th scope="row">{{ row.label | escape }}</th><td>{{ row.value | escape }}</td></tr>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+{%- endif -%}
 {%- if spec_html != blank -%}
   <table class="spec-table">
     <tbody>
