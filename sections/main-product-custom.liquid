@@ -151,21 +151,25 @@
                 endcapture
                 assign tab_content = tab_content | strip
               endif
-              if tab_content == blank and block.settings.metafield_key != blank
+              assign use_fallback = true
+              if tab_content != blank or block.settings.spec_table
+                assign use_fallback = false
+              endif
+              if use_fallback and block.settings.metafield_key != blank
                 assign mf_parts = block.settings.metafield_key | split: '.'
                 assign mf = product.metafields[mf_parts[0]][mf_parts[1]]
                 if mf != blank
                   assign tab_content = mf | metafield_tag
                 endif
               endif
-              if tab_content == blank and block.settings.use_description
+              if use_fallback and tab_content == blank and block.settings.use_description
                 assign tab_content = product.description
               endif
-              if tab_content == blank
+              if use_fallback and tab_content == blank
                 assign tab_content = block.settings.content | append: block.settings.page.content
               endif
             -%}
-            {%- if tab_content != blank or request.design_mode -%}
+            {%- if tab_content != blank -%}
               <details class="mpc-tab" {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}>
                 <summary class="mpc-tab__summary">
                   <span>{{ block.settings.heading | escape }}</span>
@@ -2050,7 +2054,7 @@
           "type": "checkbox",
           "id": "spec_table",
           "label": "Show specifications table",
-          "info": "Rows come from the product's Specifications metafield (add a row, type its heading and value). Falls back to the options below when the product has none.",
+          "info": "Rows come from the product's Specifications metafield (add a row, type its heading and value). The tab is hidden when the product has no rows, and the options below are ignored.",
           "default": false
         },
         {
