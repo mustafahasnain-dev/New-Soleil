@@ -104,7 +104,7 @@ if (!customElements.get('main-product-custom')) {
     /**
      * Groups the gallery by variant from the image order: each variant's own image starts a group that runs
      * until the next variant's image. Returns null (show everything) unless the order is unambiguous:
-     * the first image belongs to a variant and every group has at least two images.
+     * the first image belongs to a variant and at least one group has two or more images.
      */
     buildGalleryGroups() {
       const starts = new Set(this.data.variants.filter((v) => v.media).map((v) => String(v.media)));
@@ -116,7 +116,7 @@ if (!customElements.get('main-product-custom')) {
         if (starts.has(id)) groups.set(id, (current = []));
         current.push(slide);
       });
-      return Array.from(groups.values()).every((group) => group.length > 1) ? groups : null;
+      return Array.from(groups.values()).some((group) => group.length > 1) ? groups : null;
     }
 
     /** Shows only the given variant's images. Returns true when the visible set changed. */
@@ -141,6 +141,10 @@ if (!customElements.get('main-product-custom')) {
         thumb.removeAttribute('aria-current');
       });
       if (this.progress) this.progress.style.width = `${100 / this.slides.length}%`;
+      // A single image needs no thumbnails, arrows or progress bar.
+      [this.thumbsWrap, this.prevBtn, this.nextBtn, this.progress && this.progress.parentElement].forEach((el) => {
+        if (el) el.hidden = this.slides.length < 2;
+      });
       this._activeSet = false;
       return true;
     }
