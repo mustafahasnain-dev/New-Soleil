@@ -16,6 +16,7 @@
           "type": "slide",
           "settings": {
             "image": "shopify://shop_images/Jory_Glow_new_arrival_487cdef9-c01c-41fe-a711-ec2aac124cd2.png",
+            "image_mobile": "shopify://shop_images/ce1b9b89-4e97-4f7f-8157-ff4483df6150.png",
             "url": "shopify://collections/jory-glow",
             "link_title": ""
           }
@@ -385,6 +386,7 @@
     "image_video_split": {
       "type": "image-video-split",
       "settings": {
+        "hide_image": false,
         "image": "shopify://shop_images/soleil_image_2_under_25mp.jpg",
         "eyebrow": "Most-loved collection",
         "heading": "Fashion & style",
@@ -393,6 +395,7 @@
         "h_align": "flex-end",
         "v_align": "flex-end",
         "overlay": 15,
+        "hide_video": false,
         "video": "shopify://files/videos/dana (2).mp4",
         "video_url": "",
         "video_link": "",
