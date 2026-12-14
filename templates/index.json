@@ -424,7 +424,7 @@
       "settings": {
         "image": "shopify://shop_images/c77a6c16-313a-47f9-b356.png",
         "image_mobile": "shopify://shop_images/d406a3c2-1789-4dec-8368-aa6d33b21482.png",
-        "mobile_ratio": "3 / 4",
+        "mobile_ratio": "4 / 3",
         "mobile_focus": "center",
         "subheading": "Jewellery with a story",
         "heading": "About SOLEIL",
@@ -439,7 +439,7 @@
         "border_radius": 0,
         "top_spacing": "none",
         "color_text": "#202259",
-        "color_background": "#f6efe6",
+        "color_background": "#F5F5FA",
         "color_button": "#202259",
         "color_button_text": "#ffffff",
         "margin_top": 0,
