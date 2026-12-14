@@ -45,7 +45,10 @@
             {%- assign is_cur = false -%}{%- if country.iso_code == localization.country.iso_code -%}{%- assign is_cur = true -%}{%- endif -%}
             <li>
               <button type="submit" name="country_code" value="{{ country.iso_code }}" class="locdd__opt{% if is_cur %} is-current{% endif %}" data-locdd-country="{{ country.iso_code }}"{% if is_cur %} aria-current="true"{% endif %}>
-                <span class="locdd__opt-name">{{ country.name }}</span>
+                <span class="locdd__opt-label">
+                  {{ country | image_url: width: 40 | image_tag: loading: 'lazy', class: 'locdd__flag', alt: '', width: 20, height: 15 }}
+                  <span class="locdd__opt-name">{{ country.name }}</span>
+                </span>
                 <span class="locdd__opt-meta">{{ country.currency.iso_code }} {{ country.currency.symbol }}</span>
               </button>
             </li>
@@ -90,6 +93,8 @@
     #wk-scope .locdd__list li, .locdd .locdd__list li{ margin:0 !important; padding:0 !important; list-style:none; }
     #wk-scope .locdd__list li::before, .locdd .locdd__list li::before{ content:none !important; }
     .locdd__opt-name{ white-space:nowrap; }
+    .locdd__opt-label{ display:flex; align-items:center; gap:10px; }
+    .locdd__flag{ flex:none; display:block; width:20px; height:15px; object-fit:cover; border-radius:2px; box-shadow:0 0 0 1px rgba(28,31,90,.12); }
   </style>
   <script>
     (() => {
