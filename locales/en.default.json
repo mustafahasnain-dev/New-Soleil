@@ -677,5 +677,12 @@
     "header": {
       "icon_compare": "Compare"
     }
+  },
+  "shopify": {
+    "checkout": {
+      "contact": {
+        "civic_number_warning": "To ensure smooth and timely delivery, please enter your complete address (villa/building number, street, area and nearest landmark)."
+      }
+    }
   }
 }
