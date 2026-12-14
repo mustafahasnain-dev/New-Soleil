@@ -3,6 +3,8 @@
   BUCKS injects its own markup and styles, hence !important. Delete the render tag to revert.
 {%- endcomment -%}
 <style>
+  /* Desktop and tablet only: phones keep the app's own floating widget */
+  @media screen and (min-width:750px){
   html body .buckscc-currency-box .buckscc-currency-wrapper{ --bk-ink:var(--color-text-icons-block, var(--color-base-section, var(--color-text-icons-main, #1c1f5a))); background:transparent !important; box-shadow:none !important; border:0 !important; font-family:'Josefin Sans', sans-serif !important; }
   html body #wk-scope .fixed-header-group:not(:has(.sticky-activated)) .buckscc-currency-box .buckscc-currency-wrapper{ --bk-ink:var(--static-header-color, #fff); }
 
@@ -25,4 +27,5 @@
   html body .buckscc-currency-wrapper ul.buckscc-select-options li:hover{ background:#f3f4fa !important; }
   html body .buckscc-currency-wrapper ul.buckscc-select-options li > *{ position:static !important; margin:0 !important; color:inherit !important; }
   html body .buckscc-currency-wrapper ul.buckscc-select-options li::before{ content:none !important; }
+  }
 </style>
