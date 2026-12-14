@@ -404,7 +404,7 @@
         "text_color": "#ffffff",
         "btn_bg": "#f5f5fa",
         "btn_text": "#000000",
-        "swap": false,
+        "swap": true,
         "full_width": true,
         "height": 500,
         "height_mobile": 380,
