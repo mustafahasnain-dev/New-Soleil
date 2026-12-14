@@ -681,7 +681,9 @@
   "shopify": {
     "checkout": {
       "contact": {
-        "civic_number_warning": "To ensure smooth and timely delivery, please enter your complete address (villa/building number, street, area and nearest landmark)."
+        "civic_number_warning": "To ensure smooth and timely delivery, please enter your complete address (villa/building number, street, area and nearest landmark).",
+        "house_number_and_addition_label": "To ensure smooth and timely delivery, please enter your complete address (villa/building number, street, area and nearest landmark).",
+        "optional_house_number_and_addition_label": "To ensure smooth and timely delivery, please enter your complete address (villa/building number, street, area and nearest landmark)."
       }
     }
   }
