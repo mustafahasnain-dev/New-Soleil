@@ -8,6 +8,8 @@
 {%- if localization.available_countries.size > 1 -%}
   {%- assign cs_id = 'CurrencySwitcher' | append: id_suffix -%}
   {%- render 'loc-dropdown', type: 'country', variant: 'header', id: cs_id -%}
+  {%- comment -%} Hidden because the BUCKS app shows the currency picker. It stays in the page so country auto-detect keeps working; delete this style to show it again. {%- endcomment -%}
+  <style>.locdd[data-locdd="country"]:has(.locdd--header){ display:none !important; }</style>
   <script>
     (() => {
       if (window.__curSwitchBound) return;
