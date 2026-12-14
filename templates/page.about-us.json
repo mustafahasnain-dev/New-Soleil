@@ -22,6 +22,7 @@
       "name": "Custom about us",
       "settings": {
         "image": "shopify://shop_images/c77a6c16-313a-47f9-b356-96f25b2206c3.png",
+        "image_mobile": "shopify://shop_images/d406a3c2-1789-4dec-8368-aa6d33b21482.png",
         "mobile_ratio": "4 / 3",
         "mobile_focus": "25%",
         "subheading": "Jewellery with a story",
@@ -39,7 +40,16 @@
         "color_text": "#202259",
         "color_background": "#f6efe6",
         "color_button": "#202259",
-        "color_button_text": "#ffffff"
+        "color_button_text": "#ffffff",
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "margin_left": 0,
+        "margin_right": 0,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_left": 0,
+        "padding_right": 0,
+        "spacing_mobile": 100
       }
     }
   },
