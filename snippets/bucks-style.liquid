@@ -1,0 +1,28 @@
+{%- comment -%}
+  Restyles the BUCKS currency app widget in the header to match the theme's EN | AR pill.
+  BUCKS injects its own markup and styles, hence !important. Delete the render tag to revert.
+{%- endcomment -%}
+<style>
+  html body .buckscc-currency-box .buckscc-currency-wrapper{ --bk-ink:var(--color-text-icons-block, var(--color-base-section, var(--color-text-icons-main, #1c1f5a))); background:transparent !important; box-shadow:none !important; border:0 !important; font-family:'Josefin Sans', sans-serif !important; }
+  html body #wk-scope .fixed-header-group:not(:has(.sticky-activated)) .buckscc-currency-box .buckscc-currency-wrapper{ --bk-ink:var(--static-header-color, #fff); }
+
+  /* Closed pill */
+  html body .buckscc-currency-wrapper .buckscc-select{ height:32px !important; background:transparent !important; }
+  html body .buckscc-currency-wrapper .buckscc-select-styled{ box-sizing:border-box !important; display:flex !important; align-items:center !important; justify-content:center !important; gap:8px !important; height:32px !important; padding:0 12px !important; background:transparent !important; border:1px solid var(--bk-ink) !important; border-radius:999px !important; box-shadow:none !important; color:var(--bk-ink) !important; }
+  html body .buckscc-currency-wrapper .buckscc-select-styled::before,
+  html body .buckscc-currency-wrapper .buckscc-select-styled::after{ display:none !important; }
+  html body .buckscc-currency-wrapper .buckscc-select-styled > *{ position:static !important; margin:0 !important; transform:none; }
+  html body .buckscc-currency-wrapper .bucks-selected{ color:var(--bk-ink) !important; font-size:11px !important; font-weight:500 !important; letter-spacing:.12em !important; line-height:1 !important; padding:1px 0 0 !important; }
+  /* Caret drawn like the theme's */
+  html body .buckscc-currency-wrapper .bucks__folder-collapse_btn{ width:5px !important; height:5px !important; min-width:0 !important; background:none !important; border:solid var(--bk-ink) !important; border-width:0 1px 1px 0 !important; transform:translateY(-2px) rotate(45deg) !important; }
+  html body .buckscc-currency-wrapper .bucks__folder-collapse_btn *,
+  html body .buckscc-currency-wrapper .bucks__folder-collapse_btn::before,
+  html body .buckscc-currency-wrapper .bucks__folder-collapse_btn::after{ display:none !important; }
+
+  /* List */
+  html body .buckscc-currency-wrapper ul.buckscc-select-options{ top:calc(100% + 8px) !important; inset-inline-end:0 !important; inset-inline-start:auto !important; min-width:260px !important; max-height:320px !important; overflow-y:auto !important; margin:0 !important; padding:8px !important; background:#fff !important; border:1px solid rgba(28,31,90,.12) !important; border-radius:12px !important; box-shadow:0 12px 30px rgba(28,31,90,.12) !important; }
+  html body .buckscc-currency-wrapper ul.buckscc-select-options li{ display:flex !important; align-items:center !important; gap:10px !important; margin:0 !important; padding:10px 12px !important; border:0 !important; border-radius:8px !important; background:none !important; color:#1c1f5a !important; font-size:13px !important; letter-spacing:.02em !important; text-align:start !important; white-space:nowrap !important; }
+  html body .buckscc-currency-wrapper ul.buckscc-select-options li:hover{ background:#f3f4fa !important; }
+  html body .buckscc-currency-wrapper ul.buckscc-select-options li > *{ position:static !important; margin:0 !important; color:inherit !important; }
+  html body .buckscc-currency-wrapper ul.buckscc-select-options li::before{ content:none !important; }
+</style>
