@@ -256,7 +256,7 @@
         "use_metafield": true,
         "heading": "",
         "layout": "right",
-        "image_ratio": "landscape",
+        "image_ratio": "portrait",
         "radius": 8,
         "bg_odd": "#ffffff",
         "bg_even": "#f2f2f2",
