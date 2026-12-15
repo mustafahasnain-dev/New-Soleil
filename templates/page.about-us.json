@@ -22,7 +22,6 @@
       "name": "Custom about us",
       "settings": {
         "image": "shopify://shop_images/c77a6c16-313a-47f9-b356-96f25b2206c3.png",
-        "image_mobile": "shopify://shop_images/d406a3c2-1789-4dec-8368-aa6d33b21482.png",
         "layout_desktop": "overlay",
         "layout_mobile": "overlay",
         "mobile_overlay_position": "center",
