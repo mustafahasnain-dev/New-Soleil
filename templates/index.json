@@ -45,7 +45,7 @@
         "height_type": "viewport",
         "height_desktop": 500,
         "height_mobile": 500,
-        "height_desktop_vh": 90,
+        "height_desktop_vh": 85,
         "height_mobile_vh": 70,
         "image_position": "center",
         "desktop_image_fit": "contain",
