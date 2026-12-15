@@ -254,34 +254,6 @@
         "width": "default"
       }
     },
-    "collection_toggle_R6KMmP": {
-      "type": "collection-toggle",
-      "settings": {
-        "label_1": "Women",
-        "collection_1": "flora",
-        "label_2": "Men",
-        "collection_2": "dana-transparent",
-        "default_tab": "1",
-        "remember": true,
-        "heading": "",
-        "heading_size": "h3",
-        "product_limit": 4,
-        "grid": 4,
-        "mobile_grid": "2",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_type": false,
-        "show_description": false,
-        "show_rating": false,
-        "link_name": "View all",
-        "color_track": "#ececf1",
-        "color_thumb": "#ffffff",
-        "color_active_text": "#202259",
-        "color_inactive_text": "#a3a3ad",
-        "top_spacing": "small",
-        "width": "default"
-      }
-    },
     "curated_collections": {
       "type": "curated-collections",
       "blocks": {
@@ -369,6 +341,12 @@
     "collection_list_AJjUjU": {
       "type": "collection-list",
       "blocks": {
+        "featured_collection_txt8UP": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": ""
+          }
+        },
         "featured_collection_wnyirB": {
           "type": "featured_collection",
           "settings": {
@@ -395,6 +373,7 @@
         }
       },
       "block_order": [
+        "featured_collection_txt8UP",
         "featured_collection_wnyirB",
         "featured_collection_47Wwze",
         "featured_collection_KLqRDw",
@@ -843,6 +822,35 @@
         "padding_top": 28,
         "padding_bottom": 32
       }
+    },
+    "collection_toggle_AcMyEj": {
+      "type": "collection-toggle",
+      "name": "Women / Men toggle",
+      "settings": {
+        "label_1": "Womens",
+        "collection_1": "",
+        "label_2": "Mens",
+        "collection_2": "",
+        "default_tab": "1",
+        "remember": true,
+        "heading": "",
+        "heading_size": "h3",
+        "product_limit": 8,
+        "grid": 4,
+        "mobile_grid": "2",
+        "show_secondary_image": true,
+        "show_vendor": true,
+        "show_type": true,
+        "show_description": true,
+        "show_rating": true,
+        "link_name": "View all",
+        "color_track": "#ececf1",
+        "color_thumb": "#ffffff",
+        "color_active_text": "#000000",
+        "color_inactive_text": "#a3a3ad",
+        "top_spacing": "normal",
+        "width": "default"
+      }
     }
   },
   "order": [
@@ -852,7 +860,7 @@
     "toggle",
     "curated_collections",
     "collection_toggle_mqmGqD",
-    "collection_toggle_R6KMmP",
+    "collection_toggle_AcMyEj",
     "collection_list_AJjUjU",
     "curated_collections_APeLtG",
     "image_video_split",
