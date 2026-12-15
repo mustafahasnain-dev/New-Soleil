@@ -393,7 +393,7 @@
         "type": "newsletter-popup",
         "settings": {
           "enable": true,
-          "delay": 4,
+          "delay": 20,
           "days": 7,
           "image": "shopify://shop_images/Soleil_Clover_Watch_on_Peach_Ribbon.png",
           "image_mobile": "shopify://shop_images/Luxury_Quatrefoil_Watch_with_Satin_Ribbon.png",
