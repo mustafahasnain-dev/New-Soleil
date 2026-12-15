@@ -100,8 +100,48 @@
   }
   #theme-section-{{ section.id }} .custom-aboutus__btn:hover svg{ transform:translateX(5px); }
 
+  /* Mobile: text over the image */
+  @media (max-width:989px){
+    #theme-section-{{ section.id }} .custom-aboutus--m-overlay{
+      display:grid;
+      background:none;
+    }
+    #theme-section-{{ section.id }} .custom-aboutus--m-overlay > *{ grid-area:1 / 1; }
+    #theme-section-{{ section.id }} .custom-aboutus--m-overlay .custom-aboutus__media{ min-height:100%; }
+    #theme-section-{{ section.id }} .custom-aboutus--m-overlay .custom-aboutus__content{
+      align-self:{{ section.settings.mobile_overlay_position }};
+      z-index:1;
+      padding:32px 24px;
+    }
+  }
+
+  /* Desktop: text beside the image */
   @media (min-width:990px){
-    #theme-section-{{ section.id }} .custom-aboutus{
+    #theme-section-{{ section.id }} .custom-aboutus--d-split{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      align-items:stretch;
+      min-height:{{ section.settings.min_height }}px;
+    }
+    #theme-section-{{ section.id }} .custom-aboutus--d-split .custom-aboutus__media{
+      aspect-ratio:auto;
+      {%- if section.settings.text_position == 'left' %} order:2;{% endif %}
+    }
+    #theme-section-{{ section.id }} .custom-aboutus--d-split .custom-aboutus__media img,
+    #theme-section-{{ section.id }} .custom-aboutus--d-split .custom-aboutus__media svg{ position:absolute; inset:0; object-position:center; }
+    #theme-section-{{ section.id }} .custom-aboutus--d-split .custom-aboutus__content{
+      align-self:center;
+      justify-self:center;
+      width:100%;
+      max-width:560px;
+      padding:56px 48px;
+      text-align:left;
+    }
+  }
+
+  /* Desktop: text over the image */
+  @media (min-width:990px){
+    #theme-section-{{ section.id }} .custom-aboutus--d-overlay{
       display:block;
       width:100%;
       max-width:100%;
@@ -110,14 +150,14 @@
       aspect-ratio:{{ ratio }};
       min-height:{{ section.settings.min_height }}px;
     }
-    #theme-section-{{ section.id }} .custom-aboutus__media{
+    #theme-section-{{ section.id }} .custom-aboutus--d-overlay .custom-aboutus__media{
       position:absolute;
       inset:0;
       aspect-ratio:auto;
     }
-    #theme-section-{{ section.id }} .custom-aboutus__media img,
-    #theme-section-{{ section.id }} .custom-aboutus__media svg{ object-position:center; }
-    #theme-section-{{ section.id }} .custom-aboutus__content{
+    #theme-section-{{ section.id }} .custom-aboutus--d-overlay .custom-aboutus__media img,
+    #theme-section-{{ section.id }} .custom-aboutus--d-overlay .custom-aboutus__media svg{ object-position:center; }
+    #theme-section-{{ section.id }} .custom-aboutus--d-overlay .custom-aboutus__content{
       position:absolute;
       top:50%;
       {% if section.settings.text_position == 'right' %}left{% else %}right{% endif %}:{{ section.settings.content_offset }}%;
@@ -149,7 +189,7 @@
 <div id="theme-section-{{ section.id }}"
      class="top-spacing-{{ section.settings.top_spacing }}{% if page_width != blank %} {{ page_width }}{% endif %}"
      data-section-name="custom-aboutus">
-  <div class="custom-aboutus">
+  <div class="custom-aboutus custom-aboutus--d-{{ section.settings.layout_desktop }} custom-aboutus--m-{{ section.settings.layout_mobile }}">
     <div class="custom-aboutus__media">
       {%- if image != blank -%}
         <picture>
@@ -231,7 +271,43 @@
       "type": "image_picker",
       "id": "image_mobile",
       "label": "Mobile image",
-      "info": "Optional. On mobile the image sits above the text."
+      "info": "Optional. Used on screens under 990px wide."
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "layout_desktop",
+      "label": "Desktop layout",
+      "options": [
+        { "value": "overlay", "label": "Text over the image" },
+        { "value": "split", "label": "Text beside the image" }
+      ],
+      "default": "overlay"
+    },
+    {
+      "type": "select",
+      "id": "layout_mobile",
+      "label": "Mobile layout",
+      "options": [
+        { "value": "stacked", "label": "Text below the image" },
+        { "value": "overlay", "label": "Text over the image" }
+      ],
+      "default": "stacked"
+    },
+    {
+      "type": "select",
+      "id": "mobile_overlay_position",
+      "label": "Mobile text position over the image",
+      "info": "Used when the mobile layout is Text over the image.",
+      "options": [
+        { "value": "start", "label": "Top" },
+        { "value": "center", "label": "Middle" },
+        { "value": "end", "label": "Bottom" }
+      ],
+      "default": "center"
     },
     {
       "type": "select",
@@ -313,12 +389,13 @@
     },
     {
       "type": "header",
-      "content": "Desktop layout"
+      "content": "Desktop text placement"
     },
     {
       "type": "select",
       "id": "text_position",
       "label": "Text side",
+      "info": "With Text beside the image, this is the side the text sits on.",
       "options": [
         {
           "value": "right",
@@ -335,6 +412,7 @@
       "type": "range",
       "id": "content_offset",
       "label": "Text distance from the opposite edge",
+      "info": "Text over the image only.",
       "min": 5,
       "max": 75,
       "step": 1,
@@ -345,6 +423,7 @@
       "type": "range",
       "id": "content_width",
       "label": "Text width",
+      "info": "Text over the image only.",
       "min": 20,
       "max": 50,
       "step": 1,
@@ -425,7 +504,7 @@
       "type": "color",
       "id": "color_background",
       "label": "Background",
-      "info": "Shown behind the text on mobile.",
+      "info": "Shown behind the text when it is not over the image.",
       "default": "#f6efe6"
     },
     {
