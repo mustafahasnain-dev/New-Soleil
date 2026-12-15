@@ -467,6 +467,35 @@
         "padding_bottom": 48
       }
     },
+    "collection_toggle_tC79wH": {
+      "type": "collection-toggle",
+      "name": "Women / Men toggle",
+      "settings": {
+        "label_1": "NEW",
+        "collection_1": "al-7ob",
+        "label_2": "BEST",
+        "collection_2": "amara",
+        "default_tab": "1",
+        "remember": true,
+        "heading": "",
+        "heading_size": "h3",
+        "product_limit": 8,
+        "grid": 4,
+        "mobile_grid": "2",
+        "show_secondary_image": true,
+        "show_vendor": true,
+        "show_type": true,
+        "show_description": true,
+        "show_rating": true,
+        "link_name": "View all",
+        "color_track": "#ececf1",
+        "color_thumb": "#ffffff",
+        "color_active_text": "#000000",
+        "color_inactive_text": "#a3a3ad",
+        "top_spacing": "normal",
+        "width": "default"
+      }
+    },
     "image_video_split": {
       "type": "image-video-split",
       "settings": {
@@ -501,35 +530,6 @@
         "padding_left": 0,
         "padding_right": 0,
         "spacing_mobile": 100
-      }
-    },
-    "collection_toggle_tC79wH": {
-      "type": "collection-toggle",
-      "name": "Women / Men toggle",
-      "settings": {
-        "label_1": "NEW",
-        "collection_1": "",
-        "label_2": "BEST",
-        "collection_2": "",
-        "default_tab": "1",
-        "remember": true,
-        "heading": "",
-        "heading_size": "h3",
-        "product_limit": 8,
-        "grid": 4,
-        "mobile_grid": "2",
-        "show_secondary_image": true,
-        "show_vendor": true,
-        "show_type": true,
-        "show_description": true,
-        "show_rating": true,
-        "link_name": "View all",
-        "color_track": "#ececf1",
-        "color_thumb": "#ffffff",
-        "color_active_text": "#000000",
-        "color_inactive_text": "#a3a3ad",
-        "top_spacing": "normal",
-        "width": "default"
       }
     },
     "about": {
@@ -892,8 +892,8 @@
     "collection_toggle_AcMyEj",
     "collection_list_AJjUjU",
     "curated_collections_APeLtG",
-    "image_video_split",
     "collection_toggle_tC79wH",
+    "image_video_split",
     "about",
     "gift_split",
     "customer_reviews",
