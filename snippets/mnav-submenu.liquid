@@ -1,0 +1,81 @@
+{%- comment -%}
+  Mobile menu sub-panel for the "Image cards and list" style (modelled on minimalist.ae):
+  a header row (back arrow + centred title), a row of underlined text links, then a 2-column grid of image tiles.
+  Child links with an image become tiles; child links without one (e.g. "Shop all") go in the text row.
+  Image: the linked collection's image or first product image, the linked product's image, or, for a plain
+  /collections/... URL, that collection's image. Third-level links are listed under the grid.
+  Accepts: link (top-level menu link), section
+{%- endcomment -%}
+{%- capture mnav_tiles -%}{%- endcapture -%}
+{%- capture mnav_text -%}{%- endcapture -%}
+{%- capture mnav_deep -%}{%- endcapture -%}
+{%- for childlink in link.links -%}
+  {%- liquid
+    assign tile_image = blank
+    assign tile_obj = childlink.object
+    if childlink.type == 'http_link' and childlink.url contains '/collections/'
+      assign c_handle = childlink.url | split: '/collections/' | last | split: '?' | first | split: '/' | first
+      assign tile_obj = collections[c_handle]
+    endif
+    case childlink.type
+      when 'product_link'
+        assign tile_image = tile_obj.featured_image
+      when 'collection_link', 'http_link'
+        if tile_obj
+          assign tile_image = tile_obj.image | default: tile_obj.featured_image
+          if tile_image == blank and tile_obj.products.size > 0
+            assign tile_image = tile_obj.products.first.featured_image
+          endif
+        endif
+    endcase
+  -%}
+  {%- if tile_image != blank -%}
+    {%- capture mnav_tile -%}
+      <li>
+        <a href="{{ childlink.url }}" class="mnav-tile{% if childlink.current %} is-current{% endif %}">
+          <span class="mnav-tile__media">
+            {{ tile_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 450, 600', sizes: '46vw', alt: '' }}
+          </span>
+          <span class="mnav-tile__label">
+            <span>{{ childlink.title | escape }}</span>
+            {%- render 'wk-menu-badge', item_name: childlink.title, show_inline: true, section: section -%}
+          </span>
+        </a>
+      </li>
+    {%- endcapture -%}
+    {%- assign mnav_tiles = mnav_tiles | append: mnav_tile -%}
+  {%- else -%}
+    {%- capture mnav_txt -%}
+      <a href="{{ childlink.url }}" class="mnav-textlink{% if childlink.current %} is-current{% endif %}">{{ childlink.title | strip | escape }}</a>
+    {%- endcapture -%}
+    {%- assign mnav_text = mnav_text | append: mnav_txt -%}
+  {%- endif -%}
+  {%- if childlink.links != blank -%}
+    {%- capture mnav_d -%}
+      <li class="mnav-deep__group">
+        <a href="{{ childlink.url }}" class="mnav-deep__head">{{ childlink.title | escape }}</a>
+        {%- for grandchildlink in childlink.links -%}
+          <a href="{{ grandchildlink.url }}" class="mnav-deep__link">{{ grandchildlink.title | escape }}</a>
+        {%- endfor -%}
+      </li>
+    {%- endcapture -%}
+    {%- assign mnav_deep = mnav_deep | append: mnav_d -%}
+  {%- endif -%}
+{%- endfor -%}
+<div class="mnav-sub">
+  <div class="mnav-sub__head">
+    <button class="menu-drawer__back-button mnav-sub__back" type="button" aria-label="Back">
+      <svg viewBox="0 0 10 18" aria-hidden="true" focusable="false"><path d="M9 1L1 9l8 8" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+    </button>
+    <a href="{{ link.url }}" class="mnav-sub__title">{{ link.title | escape }}</a>
+  </div>
+  {%- if mnav_text != blank -%}
+    <div class="mnav-sub__text">{{ mnav_text }}</div>
+  {%- endif -%}
+  {%- if mnav_tiles != blank -%}
+    <ul class="mnav-tiles unstyle-ul" role="list">{{ mnav_tiles }}</ul>
+  {%- endif -%}
+  {%- if mnav_deep != blank -%}
+    <ul class="mnav-deep unstyle-ul" role="list">{{ mnav_deep }}</ul>
+  {%- endif -%}
+</div>

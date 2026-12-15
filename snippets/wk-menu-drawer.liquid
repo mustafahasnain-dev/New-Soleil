@@ -28,6 +28,9 @@
         </summary>        
         <div class="menu-drawer__submenu">
           <div class="menu-drawer__inner-submenu">
+            {%- if mnav and type == "main-menu" -%}
+              {%- render 'mnav-submenu', link: link, section: section -%}
+            {%- else -%}
             <ul class="unstyle-ul menu-drawer__submenu-content">
               <li>
                 <button class="menu-drawer__back-button menu-drawer__menu-item link">
@@ -84,6 +87,7 @@
               {%- endif -%}
               {%- endfor -%}
             </ul>
+            {%- endif -%}
           </div>
         </div>
 

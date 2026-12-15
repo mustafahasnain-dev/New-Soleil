@@ -228,7 +228,7 @@
               {%- endif -%}
               <div class="popup-modal__content__data custom__scrollbar" role="dialog" aria-modal="true" tabindex="-1">
                 {%- if mnav_cards -%}{%- render 'wk-mobile-nav-cards', links: section.settings.menu.links, section: section -%}{%- endif -%}
-                {%- render "wk-menu-drawer", linklist:section.settings.menu.links, show_icon:true, type:"main-menu", svg_icons:svg_icons, section:section -%}
+                {%- render "wk-menu-drawer", linklist:section.settings.menu.links, show_icon:true, type:"main-menu", svg_icons:svg_icons, section:section, mnav:mnav_cards -%}
                 {%- render "wk-menu-drawer", linklist:secondary_menu_links, show_icon:false, type:"secondary-menu", section:section -%}
                 {%- if user_icons != blank -%}
                 <div class="menu-drawer__account-icons">
