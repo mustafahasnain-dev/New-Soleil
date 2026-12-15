@@ -423,6 +423,9 @@
       "type": "custom-aboutus",
       "settings": {
         "image": "shopify://shop_images/c77a6c16-313a-47f9-b356.png",
+        "layout_desktop": "overlay",
+        "layout_mobile": "stacked",
+        "mobile_overlay_position": "center",
         "mobile_ratio": "4 / 3",
         "mobile_focus": "center",
         "subheading": "Jewellery with a story",
@@ -764,6 +767,47 @@
         "padding_top": 28,
         "padding_bottom": 32
       }
+    },
+    "collection_list_AJjUjU": {
+      "type": "collection-list",
+      "blocks": {
+        "featured_collection_47Wwze": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": ""
+          }
+        },
+        "featured_collection_KLqRDw": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": ""
+          }
+        },
+        "featured_collection_aYjEFd": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": ""
+          }
+        }
+      },
+      "block_order": [
+        "featured_collection_47Wwze",
+        "featured_collection_KLqRDw",
+        "featured_collection_aYjEFd"
+      ],
+      "name": "t:sections.collection-list.presets.name",
+      "settings": {
+        "title": "Collections",
+        "heading_size": "h1",
+        "image_ratio": "square",
+        "columns_desktop": 3,
+        "color_scheme": "",
+        "show_view_all": false,
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
     }
   },
   "order": [
@@ -773,6 +817,7 @@
     "toggle",
     "curated_collections",
     "collection_toggle_mqmGqD",
+    "collection_list_AJjUjU",
     "curated_collections_APeLtG",
     "image_video_split",
     "about",
