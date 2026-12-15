@@ -340,6 +340,7 @@
     },
     "collection_toggle_AcMyEj": {
       "type": "collection-toggle",
+      "disabled": true,
       "name": "Women / Men toggle",
       "settings": {
         "label_1": "Womens",
@@ -465,35 +466,6 @@
         "mobile_layout": "grid",
         "padding_top": 52,
         "padding_bottom": 48
-      }
-    },
-    "collection_toggle_tC79wH": {
-      "type": "collection-toggle",
-      "name": "Women / Men toggle",
-      "settings": {
-        "label_1": "NEW",
-        "collection_1": "al-7ob",
-        "label_2": "BEST",
-        "collection_2": "amara",
-        "default_tab": "1",
-        "remember": true,
-        "heading": "",
-        "heading_size": "h3",
-        "product_limit": 8,
-        "grid": 4,
-        "mobile_grid": "2",
-        "show_secondary_image": true,
-        "show_vendor": true,
-        "show_type": true,
-        "show_description": true,
-        "show_rating": true,
-        "link_name": "View all",
-        "color_track": "#ececf1",
-        "color_thumb": "#ffffff",
-        "color_active_text": "#000000",
-        "color_inactive_text": "#a3a3ad",
-        "top_spacing": "normal",
-        "width": "default"
       }
     },
     "image_video_split": {
@@ -892,7 +864,6 @@
     "collection_toggle_AcMyEj",
     "collection_list_AJjUjU",
     "curated_collections_APeLtG",
-    "collection_toggle_tC79wH",
     "image_video_split",
     "about",
     "gift_split",
