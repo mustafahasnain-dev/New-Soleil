@@ -1,0 +1,17 @@
+{%- comment -%}
+  Mobile menu top bar: a link-style button for the other language, written in that language
+  (e.g. "العربية" while browsing in English). Uses Shopify's localization form. Nothing when only one language is published.
+{%- endcomment -%}
+{%- if localization.available_languages.size > 1 -%}
+  {%- form 'localization', class: 'mnav-lang', id: 'MnavLang' -%}
+    <input type="hidden" name="return_to" value="{{ request.path }}">
+    {%- for language in localization.available_languages -%}
+      {%- unless language.iso_code == request.locale.iso_code -%}
+        <button type="submit" name="locale_code" value="{{ language.iso_code }}" class="mnav-lang__btn" lang="{{ language.iso_code }}">
+          {{- language.endonym_name | capitalize -}}
+        </button>
+        {%- break -%}
+      {%- endunless -%}
+    {%- endfor -%}
+  {%- endform -%}
+{%- endif -%}

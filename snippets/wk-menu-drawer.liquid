@@ -22,7 +22,7 @@
             {%- render 'wk-get-menu-icon-code', icons:svg_icons, forloop_index:forloop.index, icons_size:30 -%}
             {%- endif -%}
             <span>{{ link.title | escape }}</span>
-            {%- render "wk-menu-badge" item_name:link.title -%}
+            {%- render "wk-menu-badge", item_name:link.title, section:section -%}
             {{- 'wk-icon-arrow-right-small' | append: settings.wk_system_icon_thickness | inline_asset_content -}}
           </div>
         </summary>        
@@ -36,7 +36,7 @@
               </li>
               <li>
                 <a href="{{ link.url }}" class="menu-drawer__menu-item menu-drawer__menu-item__link h4{% if type == "main-menu" %} menu-drawer__menu-item__main{% endif %}{% if link.current or link.child_active %} menu-drawer__menu-item--active{% endif %}">
-                  {{ link.title | escape }}{%- render "wk-menu-badge" item_name:link.title -%}
+                  {{ link.title | escape }}{%- render "wk-menu-badge", item_name:link.title, section:section -%}
                 </a>
               </li>
               {%- for childlink in link.links -%}
@@ -45,7 +45,7 @@
                 <details>
                   <summary>
                     <div class="menu-drawer__menu-item{% if type == "main-menu" %} h5{% else %} body2{% endif %}{% if childlink.current or childlink.child_active %} menu-drawer__menu-item--active{% endif %}">
-                      <span>{{ childlink.title | escape }}</span>{%- render "wk-menu-badge" item_name:childlink.title -%} {{- 'wk-icon-arrow-right-small' | append: settings.wk_system_icon_thickness | inline_asset_content -}}
+                      <span>{{ childlink.title | escape }}</span>{%- render "wk-menu-badge", item_name:childlink.title, section:section -%} {{- 'wk-icon-arrow-right-small' | append: settings.wk_system_icon_thickness | inline_asset_content -}}
                     </div>
                   </summary>
 
@@ -59,13 +59,13 @@
                         </li>
                         <li>
                           <a href="{{ childlink.url }}" class="menu-drawer__menu-item menu-drawer__menu-item__link h4{% if type == "main-menu" %} menu-drawer__menu-item__main{% endif %}{% if childlink.current or childlink.child_active %} menu-drawer__menu-item--active{% endif %}">
-                            {{ childlink.title | escape }}{%- render "wk-menu-badge" item_name:childlink.title -%}
+                            {{ childlink.title | escape }}{%- render "wk-menu-badge", item_name:childlink.title, section:section -%}
                           </a>
                         </li>
                         {%- for grandchildlink in childlink.links -%}
                         <li>
                           <a href="{{ grandchildlink.url }}" class="menu-drawer__menu-item{% if type == "main-menu" %} h5{% else %} body2{% endif %}{% if grandchildlink.current %} menu-drawer__menu-item--active{% endif %}">
-                            {{ grandchildlink.title | escape }}{%- render "wk-menu-badge" item_name:grandchildlink.title -%}
+                            {{ grandchildlink.title | escape }}{%- render "wk-menu-badge", item_name:grandchildlink.title, section:section -%}
                           </a>
                         </li>
                         {%- endfor -%}
@@ -78,7 +78,7 @@
               {%- else -%}
               <li>
                 <a href="{{ childlink.url }}" class="menu-drawer__menu-item{% if type == "main-menu" %} h5{% else %} body2{% endif %}{% if childlink.current %} menu-drawer__menu-item--active{% endif %}">
-                  {{ childlink.title | escape }}{%- render "wk-menu-badge" item_name:childlink.title -%}
+                  {{ childlink.title | escape }}{%- render "wk-menu-badge", item_name:childlink.title, section:section -%}
                 </a>
               </li>
               {%- endif -%}
@@ -95,7 +95,7 @@
         {%- if show_icon -%}
         {%- render 'wk-get-menu-icon-code', icons:svg_icons, forloop_index:forloop.index -%}
         {%- endif -%}
-        <span>{{ link.title | escape }}</span>{%- render "wk-menu-badge" item_name:link.title -%}
+        <span>{{ link.title | escape }}</span>{%- render "wk-menu-badge", item_name:link.title, section:section -%}
       </a>
     </li>
     {%- endif -%}

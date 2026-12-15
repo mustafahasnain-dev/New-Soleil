@@ -213,6 +213,17 @@ customElements.define('wk-menuwith-logo', MenuwithLogo);
       "label": "Logo width"
     },
     {
+      "type": "select",
+      "id": "mobile_menu_style",
+      "label": "Mobile menu style",
+      "options": [
+        { "value": "cards", "label": "Image cards and list" },
+        { "value": "classic", "label": "Classic" }
+      ],
+      "default": "cards",
+      "info": "Image cards use each menu item's mega menu Preview fallback image, else its collection image."
+    },
+    {
       "type": "header",
       "content": "Desktop header design"
     },

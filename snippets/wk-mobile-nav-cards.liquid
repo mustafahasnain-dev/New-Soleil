@@ -1,0 +1,57 @@
+{%- comment -%}
+  Mobile menu: swipeable row of image cards, one per top-level menu item, modelled on minimalist.ae.
+  Image: the item's mega menu "Preview fallback image" (matched by Mega menu item name), else the linked
+  collection's image, its first product image, or the linked product image. Items with no image get no card.
+  Label: the item title, plus any badge from the header's Badges blocks.
+  Accepts: links (top-level menu links), section
+{%- endcomment -%}
+{%- assign mega_blocks = section.blocks | where: 'type', 'mega_menu' -%}
+{%- capture cards -%}
+  {%- for link in links -%}
+    {%- liquid
+      assign card_image = blank
+      assign link_name = link.title | downcase | strip
+      for mb in mega_blocks
+        assign mb_name = mb.settings.mega_menu_item_name | downcase | strip
+        if mb_name == link_name
+          assign card_image = mb.settings.preview_fallback_image
+          break
+        endif
+      endfor
+      if card_image == blank
+        case link.type
+          when 'collection_link'
+            assign card_image = link.object.image | default: link.object.featured_image
+            if card_image == blank and link.object.products.size > 0
+              assign card_image = link.object.products.first.featured_image
+            endif
+          when 'product_link'
+            assign card_image = link.object.featured_image
+        endcase
+      endif
+    -%}
+    {%- if card_image != blank -%}
+      <a href="{{ link.url }}" class="mnav-card">
+        <span class="mnav-card__media">
+          {{
+            card_image
+            | image_url: width: 640
+            | image_tag:
+              loading: 'lazy',
+              widths: '320, 480, 640',
+              sizes: '46vw',
+              alt: ''
+          }}
+        </span>
+        <span class="mnav-card__label">
+          <span class="mnav-card__title">{{ link.title | escape }}</span>
+          {%- render 'wk-menu-badge', item_name: link.title, show_inline: true, section: section -%}
+          <svg class="mnav-chevron" viewBox="0 0 10 18" aria-hidden="true" focusable="false"><path d="M1 1l8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        </span>
+      </a>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if cards != blank -%}
+  <div class="mnav-cards" role="list">{{ cards }}</div>
+{%- endif -%}

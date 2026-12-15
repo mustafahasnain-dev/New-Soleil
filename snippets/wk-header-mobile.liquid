@@ -112,6 +112,8 @@
 </h4>
 {%- endif -%}
 {%- endcapture -%}
+{%- assign mnav_cards = false -%}{%- if section.settings.mobile_menu_style != 'classic' -%}{%- assign mnav_cards = true -%}{%- endif -%}
+{%- if mnav_cards -%}{{ 'wk-mobile-nav.css' | asset_url | stylesheet_tag }}{%- endif -%}
 {%- capture user_icons -%}
 {%- if shop.customer_accounts_enabled -%}
 <p class="mt0 drawer-customer-accounts__modal__header">
@@ -133,7 +135,7 @@
   {% endif %}
 </p>
 {%- endif -%}
-<div class="lang-toggle-drawer">{%- render 'currency-switcher', id_suffix: 'Drawer' -%}{%- render 'lang-switcher' -%}</div>
+<div class="lang-toggle-drawer">{%- render 'currency-switcher', id_suffix: 'Drawer' -%}{%- unless mnav_cards -%}{%- render 'lang-switcher' -%}{%- endunless -%}</div>
 {%- if settings.wk_enable_compare -%}
 <a href="{{ settings.wk_page_compare.url }}" class="header__button body2">
   {%- if section.settings.icons_text_mobile == 'show_only_text' -%} 
@@ -207,13 +209,27 @@
           </summary>
           <div class="popup-modal popup-modal__left">
             <div class="popup-modal__overlay" onclick="this.closest('wk-menu-drawer').closeMenuDrawer('custom')"></div>
-            <div class="popup-modal__content popup-modal__content__f-height">
+            <div class="popup-modal__content popup-modal__content__f-height{% if mnav_cards %} mnav{% endif %}">
               <button class="popup-modal__toggle" type="button" aria-label="{{ 'accessibility.close' | t }}">
 				      {{- 'wk-icon-close' | append: settings.wk_system_icon_thickness | inline_asset_content -}}
               </button>
+              {%- if mnav_cards -%}
+                <div class="mnav-top">
+                  <a href="{{ routes.root_url }}" class="mnav-top__logo" aria-label="{{ shop.name }}">
+                    {%- assign mnav_logo = section.settings.logo_mobile | default: section.settings.logo -%}
+                    {%- if mnav_logo != blank -%}
+                      {{ mnav_logo | image_url: width: 300 | image_tag: loading: 'lazy', widths: '150, 300', sizes: '110px', alt: shop.name }}
+                    {%- else -%}
+                      <span class="h5">{{ shop.name }}</span>
+                    {%- endif -%}
+                  </a>
+                  <div class="mnav-top__lang">{%- render 'mnav-lang-link' -%}</div>
+                </div>
+              {%- endif -%}
               <div class="popup-modal__content__data custom__scrollbar" role="dialog" aria-modal="true" tabindex="-1">
-                {%- render "wk-menu-drawer", linklist:section.settings.menu.links, show_icon:true, type:"main-menu", svg_icons:svg_icons -%}
-                {%- render "wk-menu-drawer", linklist:secondary_menu_links, show_icon:false, type:"secondary-menu" -%}
+                {%- if mnav_cards -%}{%- render 'wk-mobile-nav-cards', links: section.settings.menu.links, section: section -%}{%- endif -%}
+                {%- render "wk-menu-drawer", linklist:section.settings.menu.links, show_icon:true, type:"main-menu", svg_icons:svg_icons, section:section -%}
+                {%- render "wk-menu-drawer", linklist:secondary_menu_links, show_icon:false, type:"secondary-menu", section:section -%}
                 {%- if user_icons != blank -%}
                 <div class="menu-drawer__account-icons">
                   {{ user_icons | replace: "body2", '' }}
