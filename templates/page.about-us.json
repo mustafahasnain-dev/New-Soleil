@@ -22,6 +22,7 @@
       "name": "Custom about us",
       "settings": {
         "image": "shopify://shop_images/c77a6c16-313a-47f9-b356-96f25b2206c3.png",
+        "image_mobile": "shopify://shop_images/about-bg-soleil.webp",
         "layout_desktop": "overlay",
         "layout_mobile": "overlay",
         "mobile_overlay_position": "center",
@@ -38,7 +39,7 @@
         "min_height": 460,
         "width": "full",
         "border_radius": 0,
-        "top_spacing": "normal",
+        "top_spacing": "none",
         "color_text": "#202259",
         "color_background": "#f6efe6",
         "color_button": "#202259",
