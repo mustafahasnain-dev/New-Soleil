@@ -237,12 +237,12 @@ if (!customElements.get('main-product-custom')) {
         this.idInput.dispatchEvent(new Event('change', { bubbles: true }));
       }
 
-      this.setText('[data-mpc-price]', variant.price);
-      this.setText('[data-mpc-installment]', variant.installment);
+      this.setMoney('[data-mpc-price]', variant.price);
+      this.setMoney('[data-mpc-installment]', variant.installment);
       const compare = this.querySelector('[data-mpc-compare]');
       if (compare) {
         compare.hidden = !variant.compare;
-        compare.textContent = variant.compare || '';
+        compare.innerHTML = variant.compare || '';
       }
       const badge = this.querySelector('[data-mpc-sale-badge]');
       if (badge) badge.hidden = !variant.compare;
@@ -289,6 +289,13 @@ if (!customElements.get('main-product-custom')) {
           );
           input.classList.toggle('is-unavailable', !available);
         });
+      });
+    }
+
+    // Money strings come from Liquid and can contain markup (currency apps wrap them in <span class=money>).
+    setMoney(selector, value) {
+      this.querySelectorAll(selector).forEach((el) => {
+        el.innerHTML = value;
       });
     }
 

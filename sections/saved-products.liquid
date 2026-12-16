@@ -92,7 +92,8 @@
       const url = `${src}${src.includes('?') ? '&' : '?'}width=${w}`;
       return `<img src="${esc(url)}" alt="${esc(p.title)}" loading="lazy" width="${w}">`;
     };
-    const priceHtml = (p) => `${esc(money(p.price))}${p.compare_at_price > p.price ? `<s>${esc(money(p.compare_at_price))}</s>` : ''}`;
+    // Not escaped: the store's money format can contain markup (currency apps wrap it in <span class=money>).
+    const priceHtml = (p) => `${money(p.price)}${p.compare_at_price > p.price ? `<s>${money(p.compare_at_price)}</s>` : ''}`;
     const card = (id, p) => `
       <div class="saved__card">
         <button type="button" class="saved__remove" data-remove="${esc(id)}" aria-label="Remove ${esc(p.title)}">
