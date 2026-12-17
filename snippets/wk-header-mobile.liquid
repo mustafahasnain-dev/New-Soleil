@@ -38,6 +38,11 @@
 
 }
 </style>
+<style>
+  /* Keep floating app buttons (Joy rewards, BUCKS currency) from covering the open menu */
+  body:has(wk-menu-drawer details[open]) #Avada-Joy_FloatingButton,
+  body:has(wk-menu-drawer details[open]) .buckscc-currency-box{ display:none !important; }
+</style>
 {%- capture logo -%}
 {%- if request.page_type == 'index' -%}
 <h4 class="header__heading">
