@@ -98,6 +98,15 @@
   margin-left: 6px;
   pointer-events: auto;
 }
+/* phones: sit above the floating Rewards and currency buttons */
+@media (max-width: 749px) {
+  .card-actions-toast {
+    bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+    width: max-content;
+    max-width: calc(100% - 32px);
+    text-align: center;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .card-actions__btn,
   .card-actions-toast {
