@@ -151,7 +151,7 @@
     "wk_cart_drawer_collection": "most-loved-products",
     "wk_cart_drawer_image_ratio": "auto",
     "wk_cart_icon": "bag",
-    "wk_cart_type": "notification",
+    "wk_cart_type": "drawer",
     "wk_color_accent": "#000000",
     "wk_color_accent_header_mobile": "rgba(0,0,0,0)",
     "wk_color_background": "#ffffff",
