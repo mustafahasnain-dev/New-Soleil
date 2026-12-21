@@ -39,7 +39,7 @@
         "url": "",
         "link_title": "",
         "autoplay": true,
-        "autoplay_time": 5,
+        "autoplay_time": 7,
         "show_arrows": true,
         "show_dots": true,
         "height_type": "viewport",
@@ -115,7 +115,7 @@
       ],
       "settings": {
         "color_background": "#202259",
-        "color_text": "#F5F5FA",
+        "color_text": "#f5f5fa",
         "speed": 60,
         "direction": "left",
         "pause_on_hover": true,
