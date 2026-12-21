@@ -359,14 +359,16 @@ wk-component-swiper-slider.css
                     {%- unless in_cart_ids contains pid or product.available == false or ymal_count >= 8 -%}
                       {%- assign ymal_count = ymal_count | plus: 1 -%}
                       <div class="ymal__card">
-                        <a href="{{ product.url }}" class="ymal__media">
-                          {%- if product.featured_image -%}
-                            <img src="{{ product.featured_image | image_url: width: 400 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" width="400" height="{{ 400 | divided_by: product.featured_image.aspect_ratio | round }}" loading="lazy">
-                          {%- endif -%}
-                        </a>
-                        <a href="{{ product.url }}" class="ymal__bag" aria-label="{{ product.title | escape }}">
-                          {{- 'wk-icon-cart' | append: settings.wk_system_icon_thickness | inline_asset_content -}}
-                        </a>
+                        <div class="ymal__media">
+                          <a href="{{ product.url }}" class="ymal__link" aria-label="{{ product.title | escape }}" draggable="false">
+                            {%- if product.featured_image -%}
+                              <img src="{{ product.featured_image | image_url: width: 400 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" width="400" height="500" loading="lazy" draggable="false">
+                            {%- endif -%}
+                          </a>
+                          <a href="{{ product.url }}" class="ymal__bag" aria-label="{{ product.title | escape }}" draggable="false">
+                            {{- 'wk-icon-cart' | append: settings.wk_system_icon_thickness | inline_asset_content -}}
+                          </a>
+                        </div>
                         <a href="{{ product.url }}" class="ymal__title">{{ product.title | escape }}</a>
                         <div class="ymal__price">{{ product.price | money }}</div>
                       </div>
