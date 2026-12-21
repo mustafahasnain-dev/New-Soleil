@@ -114,8 +114,8 @@
         "message_Nmf8Td"
       ],
       "settings": {
-        "color_background": "#F5F5FA",
-        "color_text": "#202259",
+        "color_background": "#202259",
+        "color_text": "#F5F5FA",
         "speed": 60,
         "direction": "left",
         "pause_on_hover": true,
