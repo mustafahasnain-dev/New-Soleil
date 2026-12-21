@@ -347,8 +347,40 @@ wk-component-swiper-slider.css
                   {%- endfor -%}
 
                 </div>
+
+                {%- comment -%} "You may also like": products from the cart-drawer collection, minus what is already in the bag {%- endcomment -%}
+                {%- if settings.wk_cart_drawer_collection != blank -%}
+                {%- assign in_cart_ids = cart.items | map: 'product_id' | join: ',' | prepend: ',' | append: ',' -%}
+                {%- capture ymal_cards -%}
+                  {%- assign ymal_count = 0 -%}
+                  {%- for product in settings.wk_cart_drawer_collection.products limit: 16 -%}
+                    {%- assign pid = product.id | prepend: ',' | append: ',' -%}
+                    {%- unless in_cart_ids contains pid or product.available == false or ymal_count >= 8 -%}
+                      {%- assign ymal_count = ymal_count | plus: 1 -%}
+                      <div class="ymal__card">
+                        <a href="{{ product.url }}" class="ymal__media">
+                          {%- if product.featured_image -%}
+                            <img src="{{ product.featured_image | image_url: width: 400 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" width="400" height="{{ 400 | divided_by: product.featured_image.aspect_ratio | round }}" loading="lazy">
+                          {%- endif -%}
+                        </a>
+                        <a href="{{ product.url }}" class="ymal__bag" aria-label="{{ product.title | escape }}">
+                          {{- 'wk-icon-cart' | append: settings.wk_system_icon_thickness | inline_asset_content -}}
+                        </a>
+                        <a href="{{ product.url }}" class="ymal__title">{{ product.title | escape }}</a>
+                        <div class="ymal__price">{{ product.price | money }}</div>
+                      </div>
+                    {%- endunless -%}
+                  {%- endfor -%}
+                {%- endcapture -%}
+                {%- if ymal_cards contains 'ymal__card' -%}
+                <div class="ymal">
+                  <h6 class="ymal__heading">{% if request.locale.iso_code == 'ar' %}قد يعجبك أيضًا{% else %}You may also like{% endif %}</h6>
+                  <div class="ymal__track">{{ ymal_cards }}</div>
+                </div>
                 {%- endif -%}
-          
+                {%- endif -%}
+                {%- endif -%}
+
                 <p id="CartDrawer-LiveRegionText" class="visually-hidden" role="status"></p>
                 <p id="CartDrawer-LineItemStatus" class="visually-hidden" aria-hidden="true" role="status">{{ 'accessibility.loading' | t }}</p>
               </div>

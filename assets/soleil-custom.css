@@ -12,3 +12,49 @@
 .placeholder__svg--bg { aspect-ratio: var(--aspect-ratio, 1.78); background: rgba(var(--color-foreground), 0.06); }
 .placeholder__svg--bg svg { display: block; width: 100%; height: 100%; }
 .custom-aboutus, .custom-footer, .collection-hero { font-size: 1.4rem; }
+
+/* ===== Cart side panel, styled like minimalist.ae ===== */
+#wk-scope cart-drawer .cart-drawer.popup-modal__content{ width:min(440px,100vw); max-width:100vw; }
+#wk-scope cart-drawer:not(.is-empty) .drawer__inner{ overflow:hidden; }
+#wk-scope cart-drawer .drawer__footer{ height:100%; min-height:0; }
+#wk-scope cart-drawer .drawer__footer-content{ flex:1 1 auto; min-height:0; overflow-y:auto; margin:0; padding:0; }
+/* header: bag icon, centered title, close button */
+#wk-scope cart-drawer .drawer__heading{
+  position:relative; margin:0; padding:16px 56px; text-align:center; text-transform:uppercase;
+  letter-spacing:.22em; font-size:1.5rem; font-weight:500; border-bottom:1px solid rgba(0,0,0,.08); background:#fff;
+}
+#wk-scope cart-drawer .drawer__heading::before{
+  content:""; position:absolute; inset-inline-start:20px; top:50%; width:18px; height:18px; margin-top:-9px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='1.5'%3E%3Cpath d='M5 8h14l-1 12H6L5 8z'/%3E%3Cpath d='M9 8V6a3 3 0 0 1 6 0v2'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+/* free shipping: plain grey strip with green text */
+#wk-scope cart-drawer .free-delivery-bar{ background:#efefef; padding:10px 16px; margin:0; text-align:center; }
+#wk-scope cart-drawer .free-delivery-bar__toolbar__bar{ display:none !important; }
+#wk-scope cart-drawer .free-delivery-bar__toolbar__text{ justify-content:center; font-size:1.2rem; letter-spacing:.04em; text-transform:uppercase; }
+#wk-scope cart-drawer .free-delivery-bar__toolbar__text svg{ display:none; }
+/* item cards */
+#wk-scope cart-drawer .drawer__cart-items-wrapper{ padding:16px 20px 4px; }
+#wk-scope cart-drawer .drawer__cart-item{ border:1px solid rgba(0,0,0,.14); border-radius:14px; padding:12px; margin:0 0 12px; }
+#wk-scope cart-drawer .cart-item__heading{ text-transform:uppercase; letter-spacing:.06em; font-size:1.2rem; }
+/* You may also like */
+#wk-scope cart-drawer .ymal{ padding:8px 0 20px; }
+#wk-scope cart-drawer .ymal__heading{ margin:0 0 14px; text-align:center; text-transform:uppercase; letter-spacing:.14em; font-size:1.4rem; font-weight:500; }
+#wk-scope cart-drawer .ymal__track{ display:flex; gap:12px; overflow-x:auto; padding:0 20px 6px; scroll-snap-type:x mandatory; scrollbar-width:thin; }
+#wk-scope cart-drawer .ymal__card{ position:relative; flex:0 0 150px; scroll-snap-align:start; }
+#wk-scope cart-drawer .ymal__media{ display:block; position:relative; aspect-ratio:1/1.1; overflow:hidden; background:#f6f6f6; }
+#wk-scope cart-drawer .ymal__media img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+#wk-scope cart-drawer .ymal__bag{ position:absolute; inset-inline-end:8px; top:131px; width:26px; height:26px; display:flex; align-items:center; justify-content:center; color:#111; }
+#wk-scope cart-drawer .ymal__bag svg{ width:16px; height:16px; }
+#wk-scope cart-drawer .ymal__title{ display:block; margin-top:8px; text-align:center; text-transform:uppercase; letter-spacing:.05em; font-size:1.1rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#wk-scope cart-drawer .ymal__price{ text-align:center; font-size:1.2rem; margin-top:2px; }
+/* pinned footer: totals + checkout stay visible */
+#wk-scope cart-drawer .drawer__footer-footer{ flex:0 0 auto; background:#fff; box-shadow:0 -6px 14px rgba(0,0,0,.06); padding:14px 20px 16px; margin:0; }
+#wk-scope cart-drawer .drawer__footer-footer .cart-drawer__toggle{ display:none; }
+#wk-scope cart-drawer .drawer__footer-footer .cart__footer__information{ margin:0; padding:0; border:0; }
+#wk-scope cart-drawer .totals{ display:flex; justify-content:space-between; align-items:baseline; }
+#wk-scope cart-drawer .totals__subtotal,#wk-scope cart-drawer .totals__subtotal-value{ font-size:1.5rem; text-transform:uppercase; letter-spacing:.06em; margin:0; }
+#wk-scope cart-drawer .tax-note{ font-size:1.1rem; opacity:.7; text-align:center; }
+#wk-scope cart-drawer .drawer__inner__links{ margin-top:12px; justify-content:space-between; }
+/* keep the floating Rewards / currency buttons off the open panel */
+body:has(cart-drawer.active) #Avada-Joy_FloatingButton,
+body:has(cart-drawer.active) .buckscc-currency-box{ display:none !important; }
