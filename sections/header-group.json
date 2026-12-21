@@ -13,6 +13,7 @@
   "sections": {
     "promo_header_XB6aTC": {
       "type": "wk-promo-header",
+      "disabled": true,
       "name": "t:header.promo_header",
       "settings": {
         "top_spacing": "none",
