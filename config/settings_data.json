@@ -434,6 +434,11 @@
         "type": "shopify://apps/bucks/blocks/app-embed/4f0a9b06-9da4-4a49-b378-2de9d23a3af3",
         "disabled": false,
         "settings": {}
+      },
+      "11502817661673146621": {
+        "type": "shopify://apps/releasit-cod-fee/blocks/app-embed/019a066b-bc34-792e-8460-8aae1d0bdf53",
+        "disabled": false,
+        "settings": {}
       }
     },
     "color_schemes": {
