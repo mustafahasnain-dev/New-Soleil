@@ -349,11 +349,12 @@ wk-component-swiper-slider.css
                 </div>
 
                 {%- comment -%} "You may also like": products from the cart-drawer collection, minus what is already in the bag {%- endcomment -%}
-                {%- if settings.wk_cart_drawer_collection != blank -%}
+                {%- assign ymal_source = settings.wk_cart_drawer_collection | default: collections['all'] -%}
+                {%- if ymal_source != blank -%}
                 {%- assign in_cart_ids = cart.items | map: 'product_id' | join: ',' | prepend: ',' | append: ',' -%}
                 {%- capture ymal_cards -%}
                   {%- assign ymal_count = 0 -%}
-                  {%- for product in settings.wk_cart_drawer_collection.products limit: 16 -%}
+                  {%- for product in ymal_source.products limit: 16 -%}
                     {%- assign pid = product.id | prepend: ',' | append: ',' -%}
                     {%- unless in_cart_ids contains pid or product.available == false or ymal_count >= 8 -%}
                       {%- assign ymal_count = ymal_count | plus: 1 -%}
