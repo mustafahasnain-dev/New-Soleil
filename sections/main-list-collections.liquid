@@ -63,7 +63,7 @@
       role="list"
     >
       {%- for collection in collections -%}
-          {%- if collection.handle == 'frontpage' -%}
+          {%- if collection.handle == 'frontpage' or collection.handle == 'all' -%}
     {%- continue -%}
   {%- endif -%}
         <li
