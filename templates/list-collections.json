@@ -13,7 +13,7 @@
       "type": "collection-banner-image",
       "settings": {
         "list_image": "shopify://shop_images/ff39794d-1387-454a-9635-cec005db3da9.png",
-        "max_height": 500,
+        "max_height": 900,
         "max_height_mobile": 0,
         "margin_bottom": 0
       }
