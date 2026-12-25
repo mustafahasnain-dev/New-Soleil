@@ -22,7 +22,7 @@
       "settings": {
         "menu": "collection-menu",
         "bg_color": "#ececec",
-        "text_color": "#6b6b6b",
+        "text_color": "#202259",
         "active_color": "#000000",
         "font_size": 12,
         "gap": 40,
