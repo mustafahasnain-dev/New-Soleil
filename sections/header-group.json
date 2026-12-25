@@ -175,6 +175,7 @@
         },
         "mega_menu_UiPK7g": {
           "type": "mega_menu",
+          "disabled": true,
           "settings": {
             "admin_open_megamenu": true,
             "mega_menu_item_name": "Collections",
