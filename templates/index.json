@@ -495,7 +495,7 @@
         "heading": "Give the perfect gift",
         "text": "<p>Premium packaging, timeless elegance, and handcrafted pieces all wrapped in a signature gift box.</p>",
         "button_label_1": "Shop gifts",
-        "button_link_1": "",
+        "button_link_1": "shopify://collections/gifts",
         "button_label_2": "",
         "button_link_2": "",
         "bg_color": "#202259",
