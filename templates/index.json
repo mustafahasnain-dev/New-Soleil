@@ -451,6 +451,7 @@
     },
     "about": {
       "type": "custom-aboutus",
+      "disabled": true,
       "settings": {
         "image": "shopify://shop_images/c77a6c16-313a-47f9-b356.png",
         "layout_desktop": "overlay",
