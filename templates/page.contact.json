@@ -87,6 +87,10 @@
         "column_Fnx99R",
         "column_HebyaV"
       ],
+      "custom_css": [
+        "h3 {color: #172344 !important; font-size: 24px !important;}",
+        "p {font-size: 16px; line-height: 1.6;}"
+      ],
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "",
