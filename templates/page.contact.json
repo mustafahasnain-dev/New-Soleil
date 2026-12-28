@@ -115,7 +115,7 @@
         "h2 {color: #172344 !important; text-align: center !important; font-size: 28px !important; font-weight: 400 !important;}"
       ],
       "settings": {
-        "heading": "&nbsp;<strong>Send Us a Message</strong>&nbsp;",
+        "heading": "&nbsp;Send Us a Message&nbsp;",
         "heading_size": "h2",
         "color_scheme": "scheme-1",
         "padding_top": 36,
