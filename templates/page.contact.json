@@ -11,6 +11,9 @@
   "sections": {
     "main": {
       "type": "main-page",
+      "custom_css": [
+        "h1 {color: #172344 !important; text-align: center !important; font-size: 36px !important;}"
+      ],
       "settings": {
         "padding_top": 36,
         "padding_bottom": 0
