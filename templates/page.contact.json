@@ -58,7 +58,7 @@
           "type": "column",
           "settings": {
             "title": "&nbsp;Get in Touch&nbsp;",
-            "text": "<p>WhatsApp/Phone: <a href=\"https://wa.me/971508664000\" target=\"_blank\" title=\"https://wa.me/971508664000\">+971 50 866 4000</a><br/></p><p>Email: admin@le-soleil.ae</p>",
+            "text": "<p>WhatsApp/Phone: <a href=\"https://wa.me/971508664000\" target=\"_blank\" title=\"https://wa.me/971508664000\">+971 50 866 4000</a><br/></p><p>Email: <a href=\"mailto:admin@le-soleil.ae\" target=\"_blank\" title=\"mailto:admin@le-soleil.ae\">admin@le-soleil.ae</a></p>",
             "link_label": "",
             "link": ""
           }
