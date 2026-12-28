@@ -682,6 +682,16 @@
     "checkout": {
       "contact": {
         "civic_number_warning": "To ensure smooth and timely delivery, please enter your complete address (villa/building number, street, area and nearest landmark)."
+      },
+      "shop_policies": {
+        "refund_policy": "Return & Refund Policy"
+      }
+    }
+  },
+  "customer_accounts": {
+    "returns_and_cancellations": {
+      "estimated_refund_summary_card": {
+        "refund_policy": "Return & Refund Policy"
       }
     }
   }
