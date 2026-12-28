@@ -1,10 +1,105 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
       "type": "main-page",
       "settings": {
         "padding_top": 36,
-        "padding_bottom": 36
+        "padding_bottom": 0
+      }
+    },
+    "rich_text_AdytdG": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_hDVnJX": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "heading": "",
+            "heading_size": "h1"
+          }
+        },
+        "text_JDFJQJ": {
+          "type": "text",
+          "settings": {
+            "text": "<p><br/>At SOLEIL, we are always happy to assist you. Whether you have questions about our collections, orders, deliveries, returns or exchanges, our customer service team is here to help.<br/><br/></p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_hDVnJX",
+        "text_JDFJQJ"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "full_width": true,
+        "padding_top": 0,
+        "padding_bottom": 12
+      }
+    },
+    "multicolumn_xtJkeB": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_FfbG39": {
+          "type": "column",
+          "settings": {
+            "title": "&nbsp;Get in Touch&nbsp;",
+            "text": "<p>WhatsApp/Phone: +971 50 866 4000<br/></p><p>Email: Soleil.uae@gmail.com</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_Fnx99R": {
+          "type": "column",
+          "settings": {
+            "title": "&nbsp;Office Location&nbsp;",
+            "text": "<p>Khalifa Complex, Mezzanine Floor, Al Zahiyah, opposite Abu Dhabi Mall, Abu Dhabi, UAE</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_HebyaV": {
+          "type": "column",
+          "settings": {
+            "title": "&nbsp;Office Hours",
+            "text": "<p>9:30 AM – 6:00 PM. Office collection is available upon prior arrangement.&nbsp;</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_FfbG39",
+        "column_Fnx99R",
+        "column_HebyaV"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "",
+        "heading_size": "h2",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "button_label": "",
+        "button_link": "",
+        "columns_desktop": 3,
+        "column_alignment": "center",
+        "background_style": "primary",
+        "color_scheme": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 24,
+        "padding_bottom": 24
       }
     },
     "form": {
@@ -20,6 +115,8 @@
   },
   "order": [
     "main",
+    "rich_text_AdytdG",
+    "multicolumn_xtJkeB",
     "form"
   ]
 }
