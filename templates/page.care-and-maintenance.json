@@ -62,6 +62,13 @@
             "text": "Remove before sleeping, swimming, showering or exercising"
           }
         },
+        "tip_hKGHC7": {
+          "type": "tip",
+          "settings": {
+            "icon": "cloth",
+            "text": "Wipe gently with a soft dry cloth"
+          }
+        },
         "tip_7": {
           "type": "tip",
           "settings": {
@@ -77,6 +84,7 @@
         "tip_4",
         "tip_5",
         "tip_6",
+        "tip_hKGHC7",
         "tip_7"
       ],
       "settings": {

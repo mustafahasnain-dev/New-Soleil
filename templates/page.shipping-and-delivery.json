@@ -23,24 +23,24 @@
         "row_1": {
           "type": "row",
           "settings": {
-            "service": "Dubai, Abu Dhabi, Sharjah",
-            "cost": "<p>AED 30 per order</p>",
-            "time": "Standard: 1-2 business days"
+            "service": "UAE Orders",
+            "cost": "<p>AED 30</p>",
+            "time": "1-2 business days"
           }
         },
         "row_2": {
           "type": "row",
           "settings": {
-            "service": "Rest of the UAE",
-            "cost": "<p>AED 30 per order</p>",
-            "time": "Standard: 1-2 business days"
+            "service": "GCC Orders",
+            "cost": "<p>AED 50</p>",
+            "time": "&nbsp;3-5 business days"
           }
         },
         "row_3": {
           "type": "row",
           "settings": {
-            "service": "International orders",
-            "cost": "<p>AED 70 per order</p>",
+            "service": "International Orders",
+            "cost": "<p>AED 125 (up to 1 kg)&nbsp;<br/>AED 145 (1.1–2 kg)&nbsp;<br/>AED 175 (2.1 kg and above)</p>",
             "time": "3-5 business days"
           }
         }
@@ -52,7 +52,7 @@
       ],
       "settings": {
         "heading": "UAE Shipping",
-        "intro": "<p>Once your payment is confirmed, we prepare and dispatch your order on the same business day. Orders placed after 3 PM (GST), on weekends or on public holidays are dispatched on the next business day. Every order arrives in SOLEIL’s signature gift packaging. Please see the table below for our rates and delivery times.</p>",
+        "intro": "<p>Once your order is confirmed, we prepare and dispatch it on the same business day. Orders placed after 4 PM (GST) and on public holidays will be dispatched on the next business day.</p><p>Every order arrives in SOLEIL's signature gift packaging. Please refer to the table below for our shipping rates and estimated delivery times.</p>",
         "table_heading": "Shipping rates & delivery",
         "col_service": "Service",
         "col_cost": "Cost",
