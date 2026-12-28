@@ -76,7 +76,7 @@
           "type": "column",
           "settings": {
             "title": "&nbsp;Office Hours",
-            "text": "<p>9:30 AM – 6:00 PM. Office collection is available upon prior arrangement.&nbsp;</p>",
+            "text": "<p>9:30 AM – 6:00 PM<br/><br/>Office collection is available upon prior arrangement.</p>",
             "link_label": "",
             "link": ""
           }
@@ -112,7 +112,7 @@
     "form": {
       "type": "contact-form",
       "custom_css": [
-        "h2 {color: #172344 !important; text-align: center !important; font-size: 28px !important;}"
+        "h2 {color: #172344 !important; text-align: center !important; font-size: 28px !important; font-weight: 400 !important;}"
       ],
       "settings": {
         "heading": "&nbsp;<strong>Send Us a Message</strong>&nbsp;",
