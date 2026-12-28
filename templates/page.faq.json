@@ -138,6 +138,9 @@
         "cat_15",
         "q_16"
       ],
+      "custom_css": [
+        "h1, h2, h3, h4 {color: #172344 !important;}"
+      ],
       "settings": {
         "heading": "Frequently asked questions",
         "intro": "",
