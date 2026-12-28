@@ -159,12 +159,12 @@
         "tab_shipping": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "Shipping and delivery",
+            "heading": "SHIPPING & EXCHANGES",
             "open": false,
             "spec_table": false,
             "metafield_key": "",
             "use_description": false,
-            "content": "<ul><li>Express delivery within 1–3 business days.</li><li>Exchange is within 3 days.</li></ul>",
+            "content": "<ul><li>UAE delivery within 1–2 business days.</li><li>Estimate GCC & International delivery within 3–5 business days.</li><li>Exchanges accepted within 3 days of receiving your order.</li><li>Exchange shipping charges apply.</li></ul>",
             "page": ""
           }
         },
@@ -176,7 +176,7 @@
             "spec_table": false,
             "metafield_key": "",
             "use_description": false,
-            "content": "<p>Every piece is covered by a 12 month warranty against manufacturing defects. Keep your order number handy and contact our team for assistance.</p>",
+            "content": "<p>Every piece is covered by a 12-month warranty. Keep your order number handy and contact our team for assistance.</p>",
             "page": ""
           }
         }
