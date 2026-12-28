@@ -156,13 +156,6 @@
             "title": ""
           }
         },
-        "col_4": {
-          "type": "collection",
-          "settings": {
-            "collection": "best-sellers",
-            "title": ""
-          }
-        },
         "col_5": {
           "type": "collection",
           "settings": {
@@ -187,7 +180,14 @@
         "col_8": {
           "type": "collection",
           "settings": {
-            "collection": "classic",
+            "collection": "traditional",
+            "title": ""
+          }
+        },
+        "col_4": {
+          "type": "collection",
+          "settings": {
+            "collection": "best-sellers",
             "title": ""
           }
         }
@@ -196,11 +196,11 @@
         "col_1",
         "col_2",
         "col_3",
-        "col_4",
         "col_5",
         "col_6",
         "col_7",
-        "col_8"
+        "col_8",
+        "col_4"
       ],
       "settings": {
         "heading": "",
@@ -211,7 +211,7 @@
         "image_max": 200,
         "title_size": 13,
         "bg_color": "#ffffff",
-        "text_color": "#000000",
+        "text_color": "#202259",
         "circle_bg": "#f6f4f1",
         "show_border": false,
         "border_color": "#e5e5e5",
