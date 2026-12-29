@@ -176,7 +176,7 @@
         "mega_menu_UiPK7g": {
           "type": "mega_menu",
           "settings": {
-            "admin_open_megamenu": true,
+            "admin_open_megamenu": false,
             "mega_menu_item_name": "Collections",
             "layout": "preview",
             "preview_fallback_image": "shopify://shop_images/938b98fb-af85-4684-b68b-1338089114d2.png",
