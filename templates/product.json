@@ -119,6 +119,18 @@
             "text_color": "#202259"
           }
         },
+        "complete_the_set": {
+          "type": "complete_the_set",
+          "settings": {
+            "heading": "Complete the set",
+            "max_items": 3,
+            "add_selected_label": "Add selected pieces",
+            "full_set_label": "Get the full set",
+            "choose_label": "Choose",
+            "set_discount": 0,
+            "instead_label": "instead of"
+          }
+        },
         "complete_the_look": {
           "type": "complete_the_look",
           "settings": {
@@ -193,6 +205,7 @@
         "gift_wrap",
         "buy_buttons",
         "text_image",
+        "complete_the_set",
         "complete_the_look",
         "trust_badges",
         "tab_specs",

@@ -1,0 +1,81 @@
+{%- comment -%}
+  "Complete the set" checklist for main-product-custom (desktop and mobile).
+  Accepts: block, product
+  Products come from the product metafield custom.complete_the_set (list of products),
+  else the block's product picker, else other products from the first collection.
+{%- endcomment -%}
+{%- liquid
+  assign set_products = product.metafields.custom.complete_the_set.value
+  if set_products == blank
+    assign set_products = block.settings.products
+  endif
+  if set_products == blank
+    assign fallback = product.collections.first.products
+  endif
+  assign max_items = block.settings.max_items | default: 3
+  assign set_total = 0
+  assign set_count = 0
+-%}
+{%- capture set_rows -%}
+  {%- if set_products != blank -%}
+    {%- assign source = set_products -%}
+  {%- else -%}
+    {%- assign source = fallback -%}
+  {%- endif -%}
+  {%- for item in source -%}
+    {%- if item.id != product.id and item.available and set_count < max_items -%}
+      {%- assign set_count = set_count | plus: 1 -%}
+      {%- assign item_variant = item.selected_or_first_available_variant -%}
+      {%- if item.has_only_default_variant -%}
+        {%- assign set_total = set_total | plus: item_variant.price -%}
+      {%- endif -%}
+      <li class="mpc-set__row{% unless item.has_only_default_variant %} mpc-set__row--options{% endunless %}">
+        {%- if item.has_only_default_variant -%}
+          <label class="mpc-set__check">
+            <input type="checkbox" class="mpc-set__input" data-mpc-set-input value="{{ item_variant.id }}" data-price="{{ item_variant.price }}" aria-label="{{ item.title | escape }}">
+            <span class="mpc-set__box" aria-hidden="true"></span>
+          </label>
+        {%- else -%}
+          <span class="mpc-set__check mpc-set__check--none" aria-hidden="true"></span>
+        {%- endif -%}
+        <a href="{{ item.url }}" class="mpc-set__thumb">
+          {%- if item.featured_media -%}
+            {{ item.featured_media | image_url: width: 160 | image_tag: loading: 'lazy', widths: '80,160', sizes: '56px', alt: item.featured_media.alt | default: item.title }}
+          {%- endif -%}
+        </a>
+        <a href="{{ item.url }}" class="mpc-set__title">{{ item.title | escape }}</a>
+        {%- if item.has_only_default_variant -%}
+          <span class="mpc-set__price">{{ item_variant.price | money }}</span>
+        {%- else -%}
+          <a href="{{ item.url }}" class="mpc-set__choose">{{ block.settings.choose_label | escape }}</a>
+        {%- endif -%}
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if set_count > 0 -%}
+  {%- assign discount = block.settings.set_discount | default: 0 -%}
+  {%- assign pieces_total = set_total | plus: product.selected_or_first_available_variant.price -%}
+  {%- if discount > 0 -%}
+    {%- assign keep_percent = 100 | minus: discount -%}
+    {%- assign set_price = pieces_total | times: keep_percent | divided_by: 100 -%}
+  {%- else -%}
+    {%- assign set_price = pieces_total -%}
+  {%- endif -%}
+  <div class="mpc-block mpc-set" data-mpc-set {{ block.shopify_attributes }}>
+    <h2 class="mpc-set__heading">{{ block.settings.heading | escape }}</h2>
+    <ul class="mpc-set__list" role="list">{{ set_rows }}</ul>
+    <p class="mpc-set__error" data-mpc-set-error role="alert" hidden></p>
+    <button type="button" class="mpc-set__btn mpc-set__btn--ghost" data-mpc-set-add-selected disabled>
+      <span>{{ block.settings.add_selected_label | escape }}</span>
+    </button>
+    {%- if set_total > 0 -%}
+      <button type="button" class="mpc-set__btn mpc-set__btn--solid" data-mpc-set-add-all data-main-id="{{ product.selected_or_first_available_variant.id }}">
+        <span class="mpc-set__btn-main">{{ block.settings.full_set_label | escape }} · {{ set_price | money }}</span>
+        {%- if discount > 0 -%}
+          <span class="mpc-set__btn-sub">{{ block.settings.instead_label | escape }} {{ pieces_total | money }}</span>
+        {%- endif -%}
+      </button>
+    {%- endif -%}
+  </div>
+{%- endif -%}

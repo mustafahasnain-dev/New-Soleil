@@ -15,6 +15,7 @@ if (!customElements.get('main-product-custom')) {
       this.initQuantity();
       this.initDelivery();
       this.initLook();
+      this.initSet();
       this.initDialogs();
       this.initSticky();
     }
@@ -374,6 +375,70 @@ if (!customElements.get('main-product-custom')) {
       track.addEventListener('scroll', update, { passive: true });
       window.addEventListener('resize', update);
       update();
+    }
+
+    /* ---------------- Complete the set ---------------- */
+    initSet() {
+      const root = this.querySelector('[data-mpc-set]');
+      if (!root) return;
+      const inputs = Array.from(root.querySelectorAll('[data-mpc-set-input]'));
+      const addSelected = root.querySelector('[data-mpc-set-add-selected]');
+      const addAll = root.querySelector('[data-mpc-set-add-all]');
+      const errorEl = root.querySelector('[data-mpc-set-error]');
+      const mainId = () => {
+        const field = this.form && this.form.querySelector('[name="id"]');
+        return (field && field.value) || (addAll && addAll.dataset.mainId);
+      };
+      const showError = (msg) => {
+        errorEl.textContent = msg || '';
+        errorEl.hidden = !msg;
+      };
+      const sync = () => {
+        addSelected.disabled = !inputs.some((i) => i.checked);
+      };
+      inputs.forEach((i) => i.addEventListener('change', sync));
+      sync();
+
+      const submit = (button, ids) => {
+        if (!ids.length || button.classList.contains('is-loading')) return;
+        const cart = document.querySelector('cart-drawer');
+        const payload = { items: ids.map((id) => ({ id: Number(id), quantity: 1 })) };
+        if (cart && cart.getSectionsToRender) {
+          payload.sections = cart.getSectionsToRender().map((s) => s.id).join(',');
+          payload.sections_url = window.location.pathname;
+        }
+        showError('');
+        button.classList.add('is-loading');
+        button.disabled = true;
+        fetch(`${(window.routes && window.routes.cart_add_url) || '/cart/add'}.js`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+          body: JSON.stringify(payload),
+        })
+          .then((r) => r.json())
+          .then((state) => {
+            if (state.status || state.errors) throw new Error(state.description || state.message || 'error');
+            if (cart && cart.renderContents && state.sections) cart.renderContents(state);
+            else window.location.href = (window.routes && window.routes.cart_url) || '/cart';
+            inputs.forEach((i) => (i.checked = false));
+          })
+          .catch((err) => showError(err && err.message && err.message !== 'error' ? err.message : 'Sorry, we could not add these pieces. Please try again.'))
+          .finally(() => {
+            button.classList.remove('is-loading');
+            button.disabled = false;
+            sync();
+          });
+      };
+
+      addSelected.addEventListener('click', () => {
+        submit(addSelected, inputs.filter((i) => i.checked).map((i) => i.value));
+      });
+      if (addAll) {
+        addAll.addEventListener('click', () => {
+          const id = mainId();
+          submit(addAll, [id, ...inputs.map((i) => i.value)].filter(Boolean));
+        });
+      }
     }
 
     /* ---------------- Dialogs ---------------- */
