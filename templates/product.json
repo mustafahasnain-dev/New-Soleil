@@ -106,23 +106,16 @@
             "sticky_label": "Selected:"
           }
         },
-        "text_image": {
-          "type": "text_image",
-          "settings": {
-            "heading": "",
-            "text": "",
-            "image": "shopify://shop_images/chart_1.png",
-            "image_width": 420,
-            "link": "",
-            "alignment": "left",
-            "bg_color": "#f2f2f2",
-            "text_color": "#202259"
-          }
-        },
         "complete_the_set": {
           "type": "complete_the_set",
           "settings": {
             "heading": "Complete the set",
+            "products": [
+              "flora-choker",
+              "flora-long-necklace",
+              "flora-multi-wear-earrings",
+              "flora-ring-one-flower"
+            ],
             "max_items": 3,
             "add_selected_label": "Add selected pieces",
             "full_set_label": "Get the full set",
@@ -191,6 +184,19 @@
             "content": "<p>Every piece is covered by a 12-month warranty. Keep your order number handy and contact our team for assistance.</p>",
             "page": ""
           }
+        },
+        "text_image": {
+          "type": "text_image",
+          "settings": {
+            "heading": "",
+            "text": "",
+            "image": "shopify://shop_images/chart_1.png",
+            "image_width": 420,
+            "link": "",
+            "alignment": "left",
+            "bg_color": "#f2f2f2",
+            "text_color": "#202259"
+          }
         }
       },
       "block_order": [
@@ -204,13 +210,13 @@
         "features",
         "gift_wrap",
         "buy_buttons",
-        "text_image",
         "complete_the_set",
         "complete_the_look",
         "trust_badges",
         "tab_specs",
         "tab_shipping",
-        "tab_warranty"
+        "tab_warranty",
+        "text_image"
       ],
       "settings": {
         "gallery_position": "left",
