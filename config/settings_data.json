@@ -359,7 +359,7 @@
     "wk_social_media_roundness": true,
     "wk_spacing_grid_horizontal": 10,
     "wk_swatches_design": "image",
-    "wk_terms_and_condition_checkbox": true,
+    "wk_terms_and_condition_checkbox": false,
     "wk_text_align_product_card": "text-center",
     "wk_top_medium_desktop": 40,
     "wk_top_medium_mobile": 40,

@@ -49,7 +49,7 @@
 #wk-scope cart-drawer .ymal__price{ text-align:center; font-size:1.2rem; margin-top:2px; }
 /* pinned footer: totals + checkout stay visible */
 #wk-scope cart-drawer .drawer__footer-footer{ flex:0 0 auto; background:#fff; box-shadow:0 -6px 14px rgba(0,0,0,.06); padding:14px 20px 16px; margin:0; }
-#wk-scope cart-drawer .drawer__footer-footer .cart-drawer__toggle{ display:none; }
+#wk-scope cart-drawer .drawer__footer-footer .cart-drawer__toggle:not(:has(#CartDrawer-Note)){ display:none; }
 #wk-scope cart-drawer .drawer__footer-footer .cart__footer__information{ margin:0; padding:0; border:0; }
 #wk-scope cart-drawer .totals{ display:flex; justify-content:space-between; align-items:baseline; }
 #wk-scope cart-drawer .totals__subtotal,#wk-scope cart-drawer .totals__subtotal-value{ font-size:1.5rem; text-transform:uppercase; letter-spacing:.06em; margin:0; }
