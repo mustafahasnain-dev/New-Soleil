@@ -569,6 +569,7 @@
   <script type="application/json" data-mpc-json>
     {
       "singleVariant": {{ single_variant | json }},
+      "colorIndex": {% assign ci = -1 %}{% for opt in product.options_with_values %}{% assign on = opt.name | downcase %}{% if on == 'color' or on == 'colour' %}{% assign ci = forloop.index0 %}{% endif %}{% endfor %}{{ ci }},
       "variants": [
         {%- for v in product.variants -%}
           {

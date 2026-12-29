@@ -6,6 +6,14 @@
   Accepts: product
 {%- endcomment -%}
 {%- assign spec_lines = product.metafields.specs.lines.value -%}
+{%- comment -%} The Color row follows the selected colour option (kept in step by main-product-custom.js). {%- endcomment -%}
+{%- assign color_index = -1 -%}
+{%- for opt in product.options_with_values -%}
+  {%- assign opt_name = opt.name | downcase -%}
+  {%- if opt_name == 'color' or opt_name == 'colour' -%}{%- assign color_index = forloop.index0 -%}{%- endif -%}
+{%- endfor -%}
+{%- assign color_value = '' -%}
+{%- if color_index >= 0 -%}{%- assign color_value = product.selected_or_first_available_variant.options[color_index] -%}{%- endif -%}
 {%- capture spec_html -%}
   {%- for line in spec_lines -%}
     {%- assign clean = line | strip -%}
@@ -15,7 +23,14 @@
       {%- assign value = clean | remove_first: prefix | strip -%}
       {%- assign label = label | strip -%}
       {%- if label != blank and value != blank -%}
-        <tr><th scope="row">{{ label | escape }}</th><td>{{ value | escape }}</td></tr>
+        {%- assign label_key = label | downcase -%}
+        {%- assign is_color = false -%}
+        {%- if label_key == 'color' or label_key == 'colour' -%}{%- assign is_color = true -%}{%- endif -%}
+        {%- if color_value != blank and is_color -%}
+          <tr><th scope="row">{{ label | escape }}</th><td data-mpc-spec-color>{{ color_value | escape }}</td></tr>
+        {%- else -%}
+          <tr><th scope="row">{{ label | escape }}</th><td>{{ value | escape }}</td></tr>
+        {%- endif -%}
       {%- endif -%}
     {%- elsif clean != blank -%}
       <tr><td colspan="2">{{ clean | escape }}</td></tr>
@@ -27,7 +42,14 @@
   {%- capture spec_html -%}
     {%- for row in spec_rows -%}
       {%- if row.label != blank -%}
-        <tr><th scope="row">{{ row.label | escape }}</th><td>{{ row.value | escape }}</td></tr>
+        {%- assign row_key = row.label | downcase -%}
+        {%- assign is_color = false -%}
+        {%- if row_key == 'color' or row_key == 'colour' -%}{%- assign is_color = true -%}{%- endif -%}
+        {%- if color_value != blank and is_color -%}
+          <tr><th scope="row">{{ row.label | escape }}</th><td data-mpc-spec-color>{{ color_value | escape }}</td></tr>
+        {%- else -%}
+          <tr><th scope="row">{{ row.label | escape }}</th><td>{{ row.value | escape }}</td></tr>
+        {%- endif -%}
       {%- endif -%}
     {%- endfor -%}
   {%- endcapture -%}

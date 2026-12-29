@@ -240,6 +240,10 @@ if (!customElements.get('main-product-custom')) {
 
       this.setMoney('[data-mpc-price]', variant.price);
       this.setMoney('[data-mpc-installment]', variant.installment);
+      // Specifications: the Color row follows the selected colour
+      if (this.data.colorIndex >= 0 && variant.options[this.data.colorIndex]) {
+        this.setText('[data-mpc-spec-color]', variant.options[this.data.colorIndex]);
+      }
       const compare = this.querySelector('[data-mpc-compare]');
       if (compare) {
         compare.hidden = !variant.compare;
