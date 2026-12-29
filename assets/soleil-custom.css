@@ -101,8 +101,12 @@ body:has(cart-drawer.active) .buckscc-currency-box{ display:none !important; }
   #wk-scope cart-drawer .drawer__inner__links .link{ font-size:1.1rem; }
 }
 
-/* Product page on phones: keep the floating Rewards / currency buttons off the sticky Add to bag bar */
-@media (max-width: 749px) {
+/* Product page on phones and tablets: lift the floating Rewards / currency buttons above the sticky Add to bag bar */
+@media (max-width: 989px) {
   body:has(.mpc-sticky.is-visible) #Avada-Joy_FloatingButton,
-  body:has(.mpc-sticky.is-visible) .buckscc-currency-box { display: none !important; }
+  body:has(.mpc-sticky.is-visible) .buckscc-currency-box.bucksMobile,
+  body:has(.mpc-sticky.is-visible) .buckscc-floating-box {
+    bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
+    transition: bottom .25s ease;
+  }
 }
