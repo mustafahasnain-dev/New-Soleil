@@ -128,3 +128,18 @@ body:has(cart-drawer.active) .buckscc-currency-box{ display:none !important; }
   #wk-scope cart-drawer .drawer__footer-footer .cart-drawer__toggle{ margin-bottom:12px !important; }
   #wk-scope cart-drawer .drawer__footer-footer{ padding-top:8px; }
 }
+
+/* Cart panel: Add order notes looks clickable (chevron) and has no top border */
+#wk-scope cart-drawer .drawer__footer-footer .cart-drawer__toggle,
+#wk-scope cart-drawer .drawer__footer-footer .cart-drawer__toggle .chm-toggle,
+#wk-scope cart-drawer .drawer__footer-footer .cart-drawer__toggle .chm-toggle > summary{ border:0 !important; }
+#wk-scope cart-drawer .cart-drawer__toggle .chm-toggle > summary{ cursor:pointer; list-style:none; }
+#wk-scope cart-drawer .cart-drawer__toggle .chm-toggle > summary::-webkit-details-marker{ display:none; }
+#wk-scope cart-drawer .cart-drawer__toggle .chm-toggle__button{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
+#wk-scope cart-drawer .cart-drawer__toggle .plusminus{ display:none; }
+#wk-scope cart-drawer .cart-drawer__toggle .chm-toggle__button::after{
+  content:""; flex:0 0 18px; width:18px; height:18px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;
+  transition:transform .2s ease;
+}
+#wk-scope cart-drawer .cart-drawer__toggle .chm-toggle[open] .chm-toggle__button::after{ transform:rotate(180deg); }
