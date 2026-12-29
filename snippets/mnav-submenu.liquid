@@ -1,7 +1,7 @@
 {%- comment -%}
   Mobile menu sub-panel for the "Image cards and list" style (modelled on minimalist.ae):
   a header row (back arrow + centred title), a 2-column grid of image tiles, then button links (e.g. "All collections") below the grid.
-  Child links with an image become tiles; child links without one (e.g. "Shop all", "All collections") become CTA buttons under the grid.
+  Child links become image tiles, except those whose title has the word "all" (Shop all, All collections), which become CTA buttons; child links without one (e.g. "Shop all", "All collections") become CTA buttons under the grid.
   Image: the linked collection's image or first product image, the linked product's image, or, for a plain
   /collections/... URL, that collection's image. Third-level links are listed under the grid.
   Accepts: link (top-level menu link), section
@@ -30,8 +30,8 @@
     endcase
   -%}
   {%- assign is_shop_all = false -%}
-  {%- assign child_title_down = childlink.title | downcase | strip -%}
-  {%- if child_title_down == 'shop all' or child_title_down == 'تسوق الكل' or child_title_down == 'تسوق الجميع' -%}{%- assign is_shop_all = true -%}{%- endif -%}
+  {%- assign child_title_down = childlink.title | downcase | strip | replace: '-', ' ' | prepend: ' ' | append: ' ' -%}
+  {%- if child_title_down contains ' all ' or child_title_down contains 'الكل' or child_title_down contains 'جميع' -%}{%- assign is_shop_all = true -%}{%- endif -%}
   {%- unless is_shop_all -%}
     {%- capture mnav_tile -%}
       <li>
