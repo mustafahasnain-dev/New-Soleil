@@ -142,6 +142,16 @@
       {%- comment -%} ============ ACCORDIONS (under gallery on desktop) ============ {%- endcomment -%}
       {%- if tab_blocks.size > 0 -%}
         <div class="mpc__tabs">
+          {%- assign desc_blocks = section.blocks | where: 'type', 'description' -%}
+          {%- if product.description != blank and desc_blocks.size > 0 -%}
+            <details class="mpc-tab mpc-mobile-only">
+              <summary class="mpc-tab__summary">
+                <span>{% if request.locale.iso_code == 'ar' %}التفاصيل{% else %}Details{% endif %}</span>
+                <span class="mpc-tab__icon" aria-hidden="true">{% render 'mpc-icon', name: 'plus' %}</span>
+              </summary>
+              <div class="mpc-tab__content mpc-rte">{{ product.description }}</div>
+            </details>
+          {%- endif -%}
           {%- for block in tab_blocks -%}
             {%- liquid
               assign tab_content = ''
@@ -208,6 +218,22 @@
                     <span class="mpc-rating__sep" aria-hidden="true">|</span>
                     <a href="{{ block.settings.reviews_anchor }}" class="mpc-rating__link" data-mpc-scroll-link>{{ rating_count }} {{ block.settings.reviews_label | escape }}</a>
                   </div>
+                {%- endif -%}
+
+              {%- when 'collection_link' -%}
+                {%- liquid
+                  assign cl = product.metafields.custom.collection_link.value
+                  if cl == blank
+                    for c in product.collections
+                      unless c.handle == 'all' or c.handle == 'frontpage'
+                        assign cl = c
+                        break
+                      endunless
+                    endfor
+                  endif
+                -%}
+                {%- if cl != blank -%}
+                  <a href="{{ cl.url }}" class="mpc-block mpc-collection-link mpc-mobile-only" {{ block.shopify_attributes }}>{{ block.settings.text_before | escape }} {{ cl.title | escape }} {{ block.settings.text_after | escape }} &rarr;</a>
                 {%- endif -%}
 
               {%- when 'label' -%}
@@ -510,7 +536,7 @@
 
               {%- when 'description' -%}
                 {%- if product.description != blank -%}
-                  <div class="mpc-block mpc-text mpc-rte" {{ block.shopify_attributes }}>{{ product.description }}</div>
+                  <div class="mpc-block mpc-text mpc-rte mpc-desktop-only" {{ block.shopify_attributes }}>{{ product.description }}</div>
                 {%- endif -%}
 
               {%- when 'custom_liquid' -%}
@@ -1687,6 +1713,29 @@
           "type": "image_picker",
           "id": "logo_2",
           "label": "Logo 2"
+        }
+      ]
+    },
+    {
+      "type": "collection_link",
+      "name": "Collection link (mobile)",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Shows 'Part of the ... collection' above the title on phones. Uses the product metafield custom.collection_link; if empty, the product's first collection."
+        },
+        {
+          "type": "text",
+          "id": "text_before",
+          "label": "Text before the name",
+          "default": "Part of the"
+        },
+        {
+          "type": "text",
+          "id": "text_after",
+          "label": "Text after the name",
+          "default": "collection"
         }
       ]
     },

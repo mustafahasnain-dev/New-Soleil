@@ -984,3 +984,31 @@
   .mpc-set__title { font-size: 13px; }
   .mpc-set__btn { min-height: 48px; }
 }
+
+/* ---------- Phone layout touches (collection link, Details dropdown, text sizes) ---------- */
+.mpc-mobile-only { display: none; }
+@media (max-width: 749px) {
+  .mpc-mobile-only { display: block; }
+  .mpc-desktop-only { display: none !important; }
+  details.mpc-mobile-only { display: block; }
+}
+.mpc-collection-link {
+  font-family: var(--font-heading-family);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mpc-accent);
+  text-decoration: none;
+}
+.mpc-collection-link:hover { text-decoration: underline; }
+.mpc-installments { text-transform: none; letter-spacing: 0; font-size: 12px; }
+@media (max-width: 749px) {
+  .mpc-title { font-size: 28px; line-height: 1.15; letter-spacing: 0.02em; text-transform: uppercase; }
+  .mpc-price { font-size: 20px; }
+  .mpc-price__current { font-weight: 600; }
+  .mpc-block + .mpc-block { margin-top: 12px; }
+  .mpc-atc { min-height: 54px; font-size: 14px; }
+  .mpc__tabs { margin-top: 20px; }
+  .mpc-tab__summary { padding: 14px 0; }
+}

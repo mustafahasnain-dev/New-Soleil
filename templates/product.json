@@ -192,13 +192,30 @@
             "bg_color": "#f2f2f2",
             "text_color": "#202259"
           }
+        },
+        "collection_link": {
+          "type": "collection_link",
+          "settings": {
+            "text_before": "Part of the",
+            "text_after": "collection"
+          }
+        },
+        "installments": {
+          "type": "installments",
+          "settings": {
+            "count": 4,
+            "text_before": "Or pay in 4 instalments of",
+            "text_after": "with Tamara or Tabby"
+          }
         }
       },
       "block_order": [
-        "rating",
+        "collection_link",
         "label",
         "title",
+        "rating",
         "price",
+        "installments",
         "variant_picker",
         "delivery",
         "description_7ebKWV",
