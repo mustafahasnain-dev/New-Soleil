@@ -1,7 +1,7 @@
 {%- comment -%}
   Mobile menu sub-panel for the "Image cards and list" style (modelled on minimalist.ae):
-  a header row (back arrow + centred title), a row of underlined text links, then a 2-column grid of image tiles.
-  Child links with an image become tiles; child links without one (e.g. "Shop all") go in the text row.
+  a header row (back arrow + centred title), a 2-column grid of image tiles, then button links (e.g. "All collections") below the grid.
+  Child links with an image become tiles; child links without one (e.g. "Shop all", "All collections") become CTA buttons under the grid.
   Image: the linked collection's image or first product image, the linked product's image, or, for a plain
   /collections/... URL, that collection's image. Third-level links are listed under the grid.
   Accepts: link (top-level menu link), section
@@ -46,7 +46,7 @@
     {%- assign mnav_tiles = mnav_tiles | append: mnav_tile -%}
   {%- else -%}
     {%- capture mnav_txt -%}
-      <a href="{{ childlink.url }}" class="mnav-textlink{% if childlink.current %} is-current{% endif %}">{{ childlink.title | strip | escape }}</a>
+      <a href="{{ childlink.url }}" class="mnav-cta{% if childlink.current %} is-current{% endif %}"><span>{{ childlink.title | strip | escape }}</span><svg viewBox="0 0 10 18" aria-hidden="true" focusable="false"><path d="M1 1l8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
     {%- endcapture -%}
     {%- assign mnav_text = mnav_text | append: mnav_txt -%}
   {%- endif -%}
@@ -69,11 +69,11 @@
     </button>
     <a href="{{ link.url }}" class="mnav-sub__title">{{ link.title | escape }}</a>
   </div>
-  {%- if mnav_text != blank -%}
-    <div class="mnav-sub__text">{{ mnav_text }}</div>
-  {%- endif -%}
   {%- if mnav_tiles != blank -%}
     <ul class="mnav-tiles unstyle-ul" role="list">{{ mnav_tiles }}</ul>
+  {%- endif -%}
+  {%- if mnav_text != blank -%}
+    <div class="mnav-sub__cta">{{ mnav_text }}</div>
   {%- endif -%}
   {%- if mnav_deep != blank -%}
     <ul class="mnav-deep unstyle-ul" role="list">{{ mnav_deep }}</ul>
