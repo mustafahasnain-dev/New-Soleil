@@ -118,3 +118,13 @@ body:has(cart-drawer.active) .buckscc-currency-box{ display:none !important; }
 #wk-scope cart-drawer .drawer__footer-footer .checkbox-input__back svg path{ fill:#fff; }
 /* You may also like: the small bag button must show its icon */
 #wk-scope cart-drawer .ymal__bag svg{ display:block; width:16px; height:16px; stroke:#111; }
+
+/* Cart panel: tighter, even spacing around "Add order notes" */
+#wk-scope cart-drawer .drawer__footer-footer .cart-drawer__toggle{ margin:0 0 14px !important; }
+#wk-scope cart-drawer .drawer__footer-footer .cart-drawer__toggle .chm-toggle__button{ padding-top:8px; padding-bottom:8px; }
+#wk-scope cart-drawer .drawer__footer-footer .cart-drawer__toggle .chm-toggle > summary{ padding-top:0; padding-bottom:0; }
+#wk-scope cart-drawer .drawer__footer-footer{ padding-top:10px; }
+@media (max-width: 749px) {
+  #wk-scope cart-drawer .drawer__footer-footer .cart-drawer__toggle{ margin-bottom:12px !important; }
+  #wk-scope cart-drawer .drawer__footer-footer{ padding-top:8px; }
+}
