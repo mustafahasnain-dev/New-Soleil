@@ -269,3 +269,6 @@
 #wk-scope .mnav .mnav-cta svg{ width:7px; height:13px; flex:none; }
 [dir=rtl] #wk-scope .mnav .mnav-cta svg{ transform:scaleX(-1); }
 #wk-scope .mnav .mnav-cta:active{ filter:brightness(1.2); }
+
+/* Menu links with no collection image show a neutral placeholder tile */
+#wk-scope .mnav .mnav-tile__media .mnav-tile__placeholder{ display:block; width:100%; height:100%; object-fit:cover; background:#ececec; fill:#c9c9c9; }

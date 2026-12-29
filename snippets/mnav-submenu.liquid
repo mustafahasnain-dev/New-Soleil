@@ -29,12 +29,19 @@
         endif
     endcase
   -%}
-  {%- if tile_image != blank -%}
+  {%- assign is_shop_all = false -%}
+  {%- assign child_title_down = childlink.title | downcase | strip -%}
+  {%- if child_title_down == 'shop all' or child_title_down == 'تسوق الكل' or child_title_down == 'تسوق الجميع' -%}{%- assign is_shop_all = true -%}{%- endif -%}
+  {%- unless is_shop_all -%}
     {%- capture mnav_tile -%}
       <li>
         <a href="{{ childlink.url }}" class="mnav-tile{% if childlink.current %} is-current{% endif %}">
           <span class="mnav-tile__media">
-            {{ tile_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 450, 600', sizes: '46vw', alt: '' }}
+            {%- if tile_image != blank -%}
+              {{ tile_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 450, 600', sizes: '46vw', alt: '' }}
+            {%- else -%}
+              {{ 'collection-1' | placeholder_svg_tag: 'mnav-tile__placeholder' }}
+            {%- endif -%}
           </span>
           <span class="mnav-tile__label">
             <span>{{ childlink.title | escape }}</span>
@@ -44,7 +51,8 @@
       </li>
     {%- endcapture -%}
     {%- assign mnav_tiles = mnav_tiles | append: mnav_tile -%}
-  {%- else -%}
+  {%- endunless -%}
+  {%- if is_shop_all -%}
     {%- capture mnav_txt -%}
       <a href="{{ childlink.url }}" class="mnav-cta{% if childlink.current %} is-current{% endif %}"><span>{{ childlink.title | strip | escape }}</span><svg viewBox="0 0 10 18" aria-hidden="true" focusable="false"><path d="M1 1l8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
     {%- endcapture -%}
