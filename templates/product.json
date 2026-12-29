@@ -110,12 +110,7 @@
           "type": "complete_the_set",
           "settings": {
             "heading": "Complete the set",
-            "products": [
-              "flora-choker",
-              "flora-long-necklace",
-              "flora-multi-wear-earrings",
-              "flora-ring-one-flower"
-            ],
+            "products": [],
             "max_items": 3,
             "add_selected_label": "Add selected pieces",
             "full_set_label": "Get the full set",
