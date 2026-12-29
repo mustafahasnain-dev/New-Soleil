@@ -109,3 +109,12 @@ body:has(cart-drawer.active) .buckscc-currency-box{ display:none !important; }
     display: none !important;
   }
 }
+
+/* Cart panel: keep the Terms checkbox visible (the footer's white background was covering it) and clearly outlined */
+#wk-scope cart-drawer .drawer__footer-footer{ position:relative; z-index:0; }
+#wk-scope cart-drawer .drawer__footer-footer .checkbox-input input[type=checkbox]{ border:1.5px solid #202259; background:#fff; }
+#wk-scope cart-drawer .drawer__footer-footer .checkbox-input__front{ background:#fff; }
+#wk-scope cart-drawer .drawer__footer-footer .checkbox-input__back{ background:#202259; color:#fff; }
+#wk-scope cart-drawer .drawer__footer-footer .checkbox-input__back svg path{ fill:#fff; }
+/* You may also like: the small bag button must show its icon */
+#wk-scope cart-drawer .ymal__bag svg{ display:block; width:16px; height:16px; stroke:#111; }

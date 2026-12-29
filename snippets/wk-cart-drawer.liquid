@@ -366,7 +366,7 @@ wk-component-swiper-slider.css
                             {%- endif -%}
                           </a>
                           <a href="{{ product.url }}" class="ymal__bag" aria-label="{{ product.title | escape }}" draggable="false">
-                            {{- 'wk-icon-cart' | append: settings.wk_system_icon_thickness | inline_asset_content -}}
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
                           </a>
                         </div>
                         <a href="{{ product.url }}" class="ymal__title">{{ product.title | escape }}</a>
