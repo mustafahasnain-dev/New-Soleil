@@ -100,3 +100,9 @@ body:has(cart-drawer.active) .buckscc-currency-box{ display:none !important; }
   #wk-scope cart-drawer .drawer__inner__links{ margin-top:10px; }
   #wk-scope cart-drawer .drawer__inner__links .link{ font-size:1.1rem; }
 }
+
+/* Product page on phones: keep the floating Rewards / currency buttons off the sticky Add to bag bar */
+@media (max-width: 749px) {
+  body:has(.mpc-sticky.is-visible) #Avada-Joy_FloatingButton,
+  body:has(.mpc-sticky.is-visible) .buckscc-currency-box { display: none !important; }
+}
