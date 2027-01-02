@@ -448,9 +448,9 @@
     "color_schemes": {
       "scheme-1": {
         "settings": {
-          "background": "#ffffff",
+          "background": "#FFFFFF",
           "background_gradient": "",
-          "text": "#121212",
+          "text": "#202259",
           "button": "#202259",
           "button_label": "#ffffff",
           "secondary_button_label": "#121212",

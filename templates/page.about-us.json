@@ -19,29 +19,34 @@
     },
     "custom_aboutus_TRfKc8": {
       "type": "custom-aboutus",
+      "custom_css": [
+        "img {object-fit: contain !important; object-position: center !important;}",
+        "h2 {font-size: 36px !important; line-height: 1.3; max-width: 450px;}",
+        "@media (min-width: 990px) {& {max-width: 1200px; margin: 0 auto; }}"
+      ],
       "name": "Custom about us",
       "settings": {
-        "image": "shopify://shop_images/c77a6c16-313a-47f9-b356-96f25b2206c3.png",
+        "image": "shopify://shop_images/Image_7_5305ea0b-c363-48d2-b97a-04917864d4e3.jpg",
         "image_mobile": "shopify://shop_images/about-bg-soleil.webp",
-        "layout_desktop": "overlay",
+        "layout_desktop": "split",
         "layout_mobile": "overlay",
         "mobile_overlay_position": "center",
         "mobile_ratio": "1 / 1",
         "mobile_focus": "25%",
         "subheading": "Jewellery with a story",
-        "heading": "About SOLEIL",
-        "text": "<p>At SOLEIL, we create jewellery that celebrates timeless elegance, individuality and meaningful moments. Inspired by beauty, culture and the world around us, each piece is thoughtfully designed to bring a refined touch to everyday life and special occasions.</p>",
-        "button_label": "Discover Soleil",
+        "heading": "Rooted in Heritage Inspired by Elegance",
+        "text": "<p>At SOLEIL, we celebrate the richness of Arabian heritage through a contemporary lens. Our collections bring together traditional artistry, modern sophistication and timeless elegance.</p><p>From statement pieces to delicate everyday jewellery, every design is thoughtfully selected to celebrate individuality, beauty and life's most meaningful moments.</p>",
+        "button_label": "",
         "button_link": "",
         "text_position": "right",
         "content_offset": 61,
         "content_width": 29,
-        "min_height": 460,
+        "min_height": 400,
         "width": "full",
         "border_radius": 0,
         "top_spacing": "none",
         "color_text": "#202259",
-        "color_background": "#f6efe6",
+        "color_background": "#F6EFE6",
         "color_button": "#202259",
         "color_button_text": "#ffffff",
         "margin_top": 0,
@@ -54,10 +59,89 @@
         "padding_right": 0,
         "spacing_mobile": 100
       }
+    },
+    "multicolumn_Pqff8r": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_DmGxWb": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Elegant_Gold_Diamond_Icon-1.png",
+            "title": "21K Gold Plated",
+            "text": "<p>Beautiful, radiant finishes</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_TPenNr": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Gold_Shield_Check_Icon-2.png",
+            "title": "&nbsp;1-Year Warranty&nbsp;",
+            "text": "<p>Shop with confidence</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_Tbf4cj": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Elegant_Golden_Heart_Outline-3.png",
+            "title": "&nbsp;Hypoallergenic&nbsp;",
+            "text": "<p>Designed for comfortable wear</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_xemn7E": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Elegant_Gold_Gift_Box_Icon-4.png",
+            "title": "&nbsp;Elegant Packaging&nbsp;",
+            "text": "<p>Made for meaningful moments</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_DmGxWb",
+        "column_TPenNr",
+        "column_Tbf4cj",
+        "column_xemn7E"
+      ],
+      "custom_css": [
+        ".title-wrapper-with-link {justify-content: center; margin-bottom: 10px;}",
+        "h2 {text-align: center; width: 100%; font-size: 30px;}",
+        ".multicolumn-card {background: transparent !important; text-align: center;}",
+        ".multicolumn-card__image-wrapper {width: 90px !important; margin: auto !important;}",
+        ".multicolumn-card__info {padding: 10px !important;}",
+        "h3 {font-size: 18px !important; line-height: 1.4;}",
+        "p {font-size: 14px; line-height: 1.5;}",
+        ".center:has(> .button) {display: none;}"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "&nbsp;Our Commitment to Quality&nbsp;",
+        "heading_size": "h2",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "button_label": "Button label",
+        "button_link": "",
+        "columns_desktop": 4,
+        "column_alignment": "left",
+        "background_style": "primary",
+        "color_scheme": "",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
     }
   },
   "order": [
     "main",
-    "custom_aboutus_TRfKc8"
+    "custom_aboutus_TRfKc8",
+    "multicolumn_Pqff8r"
   ]
 }
