@@ -12,12 +12,11 @@
     "main": {
       "type": "main-product-custom",
       "blocks": {
-        "rating": {
-          "type": "rating",
+        "collection_link": {
+          "type": "collection_link",
           "settings": {
-            "reviews_label": "Reviews",
-            "reviews_anchor": "#judgeme_product_reviews",
-            "show_empty": false
+            "text_before": "Part of the",
+            "text_after": "collection"
           }
         },
         "label": {
@@ -31,12 +30,28 @@
           "type": "title",
           "settings": {}
         },
+        "rating": {
+          "type": "rating",
+          "settings": {
+            "reviews_label": "Reviews",
+            "reviews_anchor": "#judgeme_product_reviews",
+            "show_empty": false
+          }
+        },
         "price": {
           "type": "price",
           "settings": {
             "show_badge": true,
             "badge_text": "Sale",
             "show_tax": false
+          }
+        },
+        "installments": {
+          "type": "installments",
+          "settings": {
+            "count": 4,
+            "text_before": "Or pay in 4 instalments of",
+            "text_after": "with Tamara or Tabby"
           }
         },
         "variant_picker": {
@@ -115,7 +130,7 @@
             "add_selected_label": "Add selected pieces",
             "full_set_label": "Get the full set",
             "choose_label": "Choose",
-            "set_discount": 0,
+            "set_discount": 10,
             "instead_label": "instead of"
           }
         },
@@ -191,21 +206,6 @@
             "alignment": "left",
             "bg_color": "#f2f2f2",
             "text_color": "#202259"
-          }
-        },
-        "collection_link": {
-          "type": "collection_link",
-          "settings": {
-            "text_before": "Part of the",
-            "text_after": "collection"
-          }
-        },
-        "installments": {
-          "type": "installments",
-          "settings": {
-            "count": 4,
-            "text_before": "Or pay in 4 instalments of",
-            "text_after": "with Tamara or Tabby"
           }
         }
       },
