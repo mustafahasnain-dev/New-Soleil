@@ -523,35 +523,12 @@
           "type": "review",
           "settings": {
             "rating": 5,
-            "title": "",
-            "text": "<p>Replace this with a real customer review in the theme editor.</p>",
-            "name": "Customer name",
+            "title": "Beautiful and Elegant",
+            "text": "<p>I absolutely love this choker! The quality is excellent, it looks elegant, and it's comfortable to wear. It matches many outfits and looks exactly like the photos. Highly recommended!</p>",
+            "name": "Fatma ALBESHR",
             "location": "",
-            "product": "",
-            "verified": true
-          }
-        },
-        "review_2": {
-          "type": "review",
-          "settings": {
-            "rating": 5,
-            "title": "",
-            "text": "<p>Replace this with a real customer review in the theme editor.</p>",
-            "name": "Customer name",
-            "location": "",
-            "product": "",
-            "verified": true
-          }
-        },
-        "review_3": {
-          "type": "review",
-          "settings": {
-            "rating": 5,
-            "title": "",
-            "text": "<p>Replace this with a real customer review in the theme editor.</p>",
-            "name": "Customer name",
-            "location": "",
-            "product": "",
+            "product": "silver-jory-choker",
+            "photo": "shopify://shop_images/IMG_5613.jpg",
             "verified": true
           }
         },
@@ -559,20 +536,47 @@
           "type": "review",
           "settings": {
             "rating": 5,
-            "title": "",
-            "text": "<p>Replace this with a real customer review in the theme editor.</p>",
-            "name": "Customer name",
+            "title": "يجنن وحلو",
+            "text": "<p>صراحة حلو وياخذ العقل و انصح تشترون منهم</p>",
+            "name": "Am mahra Alahbabi",
             "location": "",
-            "product": "",
+            "product": "taj-long-necklace",
+            "photo": "shopify://shop_images/Image_5_f6ed1cdf-c19e-4366-8f4d-cab46a3d91e7.jpg",
+            "verified": true
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Attractive",
+            "text": "<p>It was a gift and my friend adored it. Choker with necklace</p>",
+            "name": "AAl th",
+            "location": "",
+            "product": "zahra-necklace",
+            "photo": "shopify://shop_images/IMG_5810_a7fd0783-ec0c-4c16-a404-5e4d49a8c123.jpg",
+            "verified": true
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "My amazing Flora- multi-wear earrings ",
+            "text": "<p>I love the quality of it and it's looking like real gold ✨️ 👌</p>",
+            "name": "Amna Al Zaabi",
+            "location": "",
+            "product": "flora-multi-wear-earrings",
+            "photo": "shopify://shop_images/20241005_145130.jpg",
             "verified": true
           }
         }
       },
       "block_order": [
         "review_1",
+        "review_4",
         "review_2",
-        "review_3",
-        "review_4"
+        "review_3"
       ],
       "settings": {
         "eyebrow": "Testimonials",
