@@ -130,7 +130,7 @@
             "add_selected_label": "Add selected pieces",
             "full_set_label": "Get the full set",
             "choose_label": "Choose",
-            "set_discount": 10,
+            "set_discount": 0,
             "instead_label": "instead of"
           }
         },
