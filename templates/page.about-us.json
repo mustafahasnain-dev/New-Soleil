@@ -111,14 +111,15 @@
         "column_xemn7E"
       ],
       "custom_css": [
-        ".title-wrapper-with-link {justify-content: center; margin-bottom: 10px;}",
-        "h2 {text-align: center; width: 100%; font-size: 30px;}",
-        ".multicolumn-card {background: transparent !important; text-align: center;}",
-        ".multicolumn-card__image-wrapper {width: 90px !important; margin: auto !important;}",
-        ".multicolumn-card__info {padding: 10px !important;}",
-        "h3 {font-size: 18px !important; line-height: 1.4;}",
-        "p {font-size: 14px; line-height: 1.5;}",
-        ".center:has(> .button) {display: none;}"
+        ".title-wrapper-with-link{justify-content:center;margin-bottom:10px}",
+        "h2{text-align:center;width:100%;font-size:30px}",
+        ".multicolumn-card{background:transparent!important;text-align:center}",
+        ".multicolumn-card__image-wrapper{width:90px!important;margin:auto!important}",
+        ".multicolumn-card__info{padding:10px!important}",
+        "h3{font-size:18px!important}",
+        "p{font-size:14px}",
+        ".center:has(>.button){display:none}",
+        "@media(max-width:749px){h2{font-size:23px}h3{font-size:14px!important}p{font-size:12px}}"
       ],
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
