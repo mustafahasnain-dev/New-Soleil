@@ -27,7 +27,7 @@
       "name": "Custom about us",
       "settings": {
         "image": "shopify://shop_images/Ornate_Black_Embroidered_Ensemble.png",
-        "image_mobile": "shopify://shop_images/about-bg-soleil.webp",
+        "image_mobile": "shopify://shop_images/Ornate_Black_Embroidered_Ensemble.png",
         "layout_desktop": "split",
         "layout_mobile": "overlay",
         "mobile_overlay_position": "center",
