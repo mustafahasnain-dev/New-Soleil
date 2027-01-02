@@ -29,7 +29,7 @@
         "image": "shopify://shop_images/Ornate_Black_Embroidered_Ensemble.png",
         "image_mobile": "shopify://shop_images/Ornate_Black_Embroidered_Ensemble.png",
         "layout_desktop": "split",
-        "layout_mobile": "overlay",
+        "layout_mobile": "stacked",
         "mobile_overlay_position": "center",
         "mobile_ratio": "1 / 1",
         "mobile_focus": "25%",
